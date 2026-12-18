@@ -8,69 +8,69 @@ Master 1: ppt/slideMasters/slideMaster1.xml
   Layout: 'Title Slide' (type='title', part=ppt/slideLayouts/slideLayout1.xml)
     - ph ctrTitle[0] 'Title 1': x=0.75in y=2.33in w=8.50in h=1.61in
     - ph subTitle[1] 'Subtitle 2': x=1.50in y=4.25in w=7.00in h=1.92in
-    - ph dt[10] 'Date Placeholder 3': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 4': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 5': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Title and Content' (type='obj', part=ppt/slideLayouts/slideLayout2.xml)
-    - ph title[0] 'Title 1': (inherits geometry)
-    - ph body[1] 'Content Placeholder 2': (inherits geometry)
-    - ph dt[10] 'Date Placeholder 3': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 4': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 5': (inherits geometry)
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph body[1] 'Content Placeholder 2': x=0.50in y=1.75in w=9.00in h=4.95in
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Section Header' (type='secHead', part=ppt/slideLayouts/slideLayout3.xml)
     - ph title[0] 'Title 1': x=0.79in y=4.82in w=8.50in h=1.49in
     - ph body[1] 'Text Placeholder 2': x=0.79in y=3.18in w=8.50in h=1.64in
-    - ph dt[10] 'Date Placeholder 3': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 4': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 5': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Two Content' (type='twoObj', part=ppt/slideLayouts/slideLayout4.xml)
-    - ph title[0] 'Title 1': (inherits geometry)
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
     - ph body[1] 'Content Placeholder 2': x=0.50in y=1.75in w=4.42in h=4.95in
     - ph body[2] 'Content Placeholder 3': x=5.08in y=1.75in w=4.42in h=4.95in
-    - ph dt[10] 'Date Placeholder 4': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 5': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 6': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 4': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 5': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 6': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Comparison' (type='twoTxTwoObj', part=ppt/slideLayouts/slideLayout5.xml)
-    - ph title[0] 'Title 1': (inherits geometry)
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
     - ph body[1] 'Text Placeholder 2': x=0.50in y=1.68in w=4.42in h=0.70in
     - ph body[2] 'Content Placeholder 3': x=0.50in y=2.38in w=4.42in h=4.32in
     - ph body[3] 'Text Placeholder 4': x=5.08in y=1.68in w=4.42in h=0.70in
     - ph body[4] 'Content Placeholder 5': x=5.08in y=2.38in w=4.42in h=4.32in
-    - ph dt[10] 'Date Placeholder 6': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 7': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 8': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 6': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 7': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 8': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Title Only' (type='titleOnly', part=ppt/slideLayouts/slideLayout6.xml)
-    - ph title[0] 'Title 1': (inherits geometry)
-    - ph dt[10] 'Date Placeholder 2': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 3': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 4': (inherits geometry)
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph dt[10] 'Date Placeholder 2': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 3': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 4': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Blank' (type='blank', part=ppt/slideLayouts/slideLayout7.xml)
-    - ph dt[10] 'Date Placeholder 1': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 2': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 3': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 1': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 2': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 3': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Content with Caption' (type='objTx', part=ppt/slideLayouts/slideLayout8.xml)
     - ph title[0] 'Title 1': x=0.50in y=0.30in w=3.29in h=1.27in
     - ph body[1] 'Content Placeholder 2': x=3.91in y=0.30in w=5.59in h=6.40in
     - ph body[2] 'Text Placeholder 3': x=0.50in y=1.57in w=3.29in h=5.13in
-    - ph dt[10] 'Date Placeholder 4': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 5': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 6': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 4': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 5': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 6': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Picture with Caption' (type='picTx', part=ppt/slideLayouts/slideLayout9.xml)
     - ph title[0] 'Title 1': x=1.96in y=5.25in w=6.00in h=0.62in
     - ph pic[1] 'Picture Placeholder 2': x=1.96in y=0.67in w=6.00in h=4.50in
     - ph body[2] 'Text Placeholder 3': x=1.96in y=5.87in w=6.00in h=0.88in
-    - ph dt[10] 'Date Placeholder 4': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 5': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 6': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 4': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 5': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 6': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Title and Vertical Text' (type='vertTx', part=ppt/slideLayouts/slideLayout10.xml)
-    - ph title[0] 'Title 1': (inherits geometry)
-    - ph body[1] 'Vertical Text Placeholder 2': (inherits geometry)
-    - ph dt[10] 'Date Placeholder 3': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 4': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 5': (inherits geometry)
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph body[1] 'Vertical Text Placeholder 2': x=0.50in y=1.75in w=9.00in h=4.95in
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
   Layout: 'Vertical Title and Text' (type='vertTitleAndTx', part=ppt/slideLayouts/slideLayout11.xml)
     - ph title[0] 'Vertical Title 1': x=7.25in y=0.30in w=2.25in h=6.40in
     - ph body[1] 'Vertical Text Placeholder 2': x=0.50in y=0.30in w=6.58in h=6.40in
-    - ph dt[10] 'Date Placeholder 3': (inherits geometry)
-    - ph ftr[11] 'Footer Placeholder 4': (inherits geometry)
-    - ph sldNum[12] 'Slide Number Placeholder 5': (inherits geometry)
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in

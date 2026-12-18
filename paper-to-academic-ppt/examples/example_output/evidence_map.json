@@ -318,7 +318,7 @@
     },
     {
       "path": "template.pptx",
-      "sha256": "21bf81c1d17b08c99dcf0bc1d21d5a9ca9a6d3154b44d58540d9c62b6ba62f0d",
+      "sha256": "b2af8c6ecbda6abca59725826ef4acd897b0f1ca6a68040552f8083a43658a4b",
       "kind": "document",
       "route": "zip+xml"
     }

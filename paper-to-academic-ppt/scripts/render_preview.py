@@ -86,9 +86,21 @@ def render_with_pillow(plan: dict, profile: dict, out: Path, base: str, work: Pa
         y += int(H * 0.03)
         dr.line([m, y, W - m, y], fill=(203, 213, 225), width=2)
         y += int(H * 0.035)
+        # choose a bullet font size so the whole bullet list fits the preview
+        bullets = list(s.get("bullets", []))
         bsize = int(H * 0.042)
+        avail_h = H * 0.86 - y
+        while bsize > int(H * 0.022) and bullets:
+            est = 0.0
+            for b in bullets:
+                text = b if isinstance(b, str) else b.get("text", "")
+                lines_est = max(1, int(len(text) / max(20, (W - 2 * m) / (0.52 * bsize))) + 1)
+                est += lines_est * bsize * 1.28 + bsize * 0.25
+            if est <= avail_h:
+                break
+            bsize -= 1
         bf = font(bsize)
-        for b in s.get("bullets", []):
+        for b in bullets:
             text = b if isinstance(b, str) else b.get("text", "")
             # wrap
             words = text.split()
@@ -107,18 +119,22 @@ def render_with_pillow(plan: dict, profile: dict, out: Path, base: str, work: Pa
                 dr.text((m + int(H * 0.045), y), ln, font=bf, fill=(31, 41, 55))
                 y += int(bsize * 1.28)
             y += int(bsize * 0.25)
-            if y > H * 0.86:
-                break
         # visuals (pictures) pasted in the lower content area, aspect preserved
-        for vis in s.get("visuals") or []:
+        visuals = list(s.get("visuals") or [])
+        for pic in s.get("pictures") or []:
+            visuals.append({"file": pic.get("file"), "caption": pic.get("caption", "")})
+        for vis in visuals:
             vf = vis.get("file")
             if not vf:
                 continue
-            vp = (input_dir / vf) if input_dir else Path(vf)
-            if not vp.exists() and not Path(vf).exists():
+            candidates = []
+            if input_dir:
+                candidates.append(input_dir / vf)
+            candidates.append(work / "assets" / vf)
+            candidates.append(Path(vf))
+            vp = next((c for c in candidates if c.exists()), None)
+            if vp is None:
                 continue
-            if not vp.exists():
-                vp = Path(vf)
             try:
                 pic = Image.open(vp).convert("RGB")
                 box_w = int(W - 2 * m)
@@ -162,8 +178,10 @@ def main() -> int:
     a = ap.parse_args()
     work = Path(a.work)
     out = Path(a.out)
-    plan = json.loads((work / "deck_plan.json").read_text(encoding="utf-8")) \
-        if (work / "deck_plan.json").exists() else {}
+    plan = json.loads((work / "migration_plan.json").read_text(encoding="utf-8")) \
+        if (work / "migration_plan.json").exists() else (
+            json.loads((work / "deck_plan.json").read_text(encoding="utf-8"))
+            if (work / "deck_plan.json").exists() else {})
     profile = json.loads((work / "template_profile.json").read_text(encoding="utf-8")) \
         if (work / "template_profile.json").exists() else {}
     summary = json.loads((work / "case_summary.json").read_text(encoding="utf-8")) \

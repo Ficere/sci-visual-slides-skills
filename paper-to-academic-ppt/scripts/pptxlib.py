@@ -364,11 +364,13 @@ def inspect_pptx(path: str | Path) -> dict:
                                 "placeholders": _placeholders(sp_tree) if sp_tree is not None else []})
             csld = mroot.find(P + "cSld")
             sp_tree = csld.find(P + "spTree") if csld is not None else None
-            masters.append({"part": mpart,
+            master_entry = {"part": mpart,
                             "placeholders": _placeholders(sp_tree) if sp_tree is not None else [],
                             "layouts": layouts,
                             "font_sizes": _font_sizes(mroot.find(P + "txStyles")) if mroot.find(P + "txStyles") is not None else {},
-                            "theme": _theme(z, theme_part) if theme_part else {}})
+                            "theme": _theme(z, theme_part) if theme_part else {}}
+            _fill_layout_geometry(master_entry)
+            masters.append(master_entry)
         # slides
         slides = []
         for sid in pres.findall(P + "sldIdLst/" + P + "sldId"):
@@ -453,6 +455,25 @@ def inspect_pptx(path: str | Path) -> dict:
                 "layout_names": layout_names,
                 "theme_parts": [m["theme"].get("part") for m in masters if m.get("theme")],
                 "notes_slides": sum(1 for s in slides if s["notes"])}
+
+
+def _fill_layout_geometry(master: dict) -> None:
+    """Layout placeholders often inherit position/size from the master placeholder."""
+    by_type = {}
+    for ph in master.get("placeholders", []):
+        if ph.get("w"):
+            by_type.setdefault(ph["type"], ph)
+    alias = {"ctrTitle": "title", "title": "title", "subTitle": "body", "body": "body",
+             "obj": "body", "pic": "body", "chart": "body", "tbl": "body", "dt": "dt",
+             "ftr": "ftr", "sldNum": "sldNum"}
+    for l in master.get("layouts", []):
+        for ph in l.get("placeholders", []):
+            if ph.get("w"):
+                continue
+            src = by_type.get(ph["type"]) or by_type.get(alias.get(ph["type"], ""))
+            if src and src.get("w"):
+                for k in ("x", "y", "w", "h"):
+                    ph[k] = src.get(k)
 
 
 def _pic_crop(pic) -> dict | None:
@@ -749,8 +770,14 @@ def build_deck(template_path: str | Path, plan: dict, out_pptx: str | Path,
                 _set_text_frame(cb.text_frame, [cap], max(10, min_pt - 2))
 
         # footer text / page number (only if the layout does not inherit them)
-        has_footer_ph = any(ph.get("type") in ("ftr",) for ph in lprof.get("placeholders", []))
-        has_slidenum_ph = any(ph.get("type") in ("sldNum",) for ph in lprof.get("placeholders", []))
+        slide_ph_types = []
+        for _sh in slide.placeholders:
+            try:
+                slide_ph_types.append(str(_sh.placeholder_format.type))
+            except Exception:
+                pass
+        has_footer_ph = any("FOOTER" in t or "ftr" in t.lower() for t in slide_ph_types)
+        has_slidenum_ph = any("SLIDE_NUMBER" in t or "sldNum" in t.lower() for t in slide_ph_types)
         W, H = prs.slide_width, prs.slide_height
         if footer_text and not has_footer_ph:
             fb = slide.shapes.add_textbox(Emu(int(W * 0.06)), Emu(int(H * 0.92)),

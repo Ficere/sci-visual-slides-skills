@@ -129,7 +129,7 @@
           ],
           "fallback_textbox": false,
           "notes": true,
-          "page_number": false
+          "page_number": true
         },
         {
           "index": 2,
@@ -142,7 +142,7 @@
           ],
           "fallback_textbox": false,
           "notes": true,
-          "page_number": false
+          "page_number": true
         },
         {
           "index": 3,
@@ -155,7 +155,7 @@
           ],
           "fallback_textbox": false,
           "notes": true,
-          "page_number": false
+          "page_number": true
         },
         {
           "index": 4,
@@ -168,7 +168,7 @@
           ],
           "fallback_textbox": false,
           "notes": true,
-          "page_number": false
+          "page_number": true
         },
         {
           "index": 5,
@@ -181,7 +181,7 @@
           ],
           "fallback_textbox": false,
           "notes": true,
-          "page_number": false
+          "page_number": true
         },
         {
           "index": 6,
@@ -194,7 +194,7 @@
           ],
           "fallback_textbox": false,
           "notes": true,
-          "page_number": false
+          "page_number": true
         },
         {
           "index": 7,
@@ -207,7 +207,7 @@
           ],
           "fallback_textbox": false,
           "notes": true,
-          "page_number": false
+          "page_number": true
         }
       ]
     },
@@ -222,15 +222,15 @@
       },
       "evidence_map.json": {
         "bytes": 13252,
-        "sha256_16": "396ceb799c4c277a"
+        "sha256_16": "96e75f20854b10c5"
       },
       "presentation.pdf": {
         "bytes": 530549,
-        "sha256_16": "c0f8f08f6fd49012"
+        "sha256_16": "083a629ab34b524b"
       },
       "presentation.pptx": {
-        "bytes": 54119,
-        "sha256_16": "db887b8e89201e3a"
+        "bytes": 55184,
+        "sha256_16": "c93ea30ce3259694"
       },
       "slide_01.png": {
         "bytes": 33993,
@@ -298,6 +298,6 @@
     "deck: W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf",
     "render is a schematic Pillow preview (not a real Office render); use the runtime office-renderer on the .pptx for the final PDF/PNG"
   ],
-  "generated_at": "2026-12-18T21:12:37Z",
+  "generated_at": "2026-12-18T21:20:13Z",
   "generator": "paper-to-academic-presentation skill v1"
 }

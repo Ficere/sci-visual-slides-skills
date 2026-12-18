@@ -14,7 +14,7 @@
       "fallback_textbox": false,
       "pictures": [],
       "notes": true,
-      "page_number": false,
+      "page_number": true,
       "title_fit": {
         "pt": 29.0,
         "fits": true,
@@ -41,7 +41,7 @@
       "fallback_textbox": false,
       "pictures": [],
       "notes": true,
-      "page_number": false,
+      "page_number": true,
       "title_fit": {
         "pt": 32.0,
         "fits": true,
@@ -74,7 +74,7 @@
       "fallback_textbox": false,
       "pictures": [],
       "notes": true,
-      "page_number": false,
+      "page_number": true,
       "title_fit": {
         "pt": 32.0,
         "fits": true,
@@ -125,7 +125,7 @@
         }
       ],
       "notes": true,
-      "page_number": false,
+      "page_number": true,
       "title_fit": {
         "pt": 32.0,
         "fits": true,
@@ -158,7 +158,7 @@
       "fallback_textbox": false,
       "pictures": [],
       "notes": true,
-      "page_number": false,
+      "page_number": true,
       "title_fit": {
         "pt": 32.0,
         "fits": true,
@@ -191,7 +191,7 @@
       "fallback_textbox": false,
       "pictures": [],
       "notes": true,
-      "page_number": false,
+      "page_number": true,
       "title_fit": {
         "pt": 32.0,
         "fits": true,
@@ -224,7 +224,7 @@
       "fallback_textbox": false,
       "pictures": [],
       "notes": true,
-      "page_number": false,
+      "page_number": true,
       "title_fit": {
         "pt": 32.0,
         "fits": true,

@@ -1,18 +1,18 @@
 {
-  "deck": "work/selfcheck/out/presentation.pptx",
+  "deck": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/presentation.pptx",
   "basename": "presentation",
   "renderer": "pillow-schematic-preview",
   "render_mode": "schematic_preview",
-  "pdf": "work/selfcheck/out/presentation.pdf",
+  "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/presentation.pdf",
   "pdf_pages": 7,
   "pngs": [
-    "work/selfcheck/out/slide_01.png",
-    "work/selfcheck/out/slide_02.png",
-    "work/selfcheck/out/slide_03.png",
-    "work/selfcheck/out/slide_04.png",
-    "work/selfcheck/out/slide_05.png",
-    "work/selfcheck/out/slide_06.png",
-    "work/selfcheck/out/slide_07.png"
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/slide_01.png",
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/slide_02.png",
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/slide_03.png",
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/slide_04.png",
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/slide_05.png",
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/slide_06.png",
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/slide_07.png"
   ],
   "warnings": [
     "schematic Pillow preview: not a real Office render; call the runtime office-renderer on the .pptx and rerun with --pdf <path>"
