@@ -1,0 +1,303 @@
+{
+  "case_id": "SELF-PPT-01",
+  "status": "ok",
+  "summary": "Academic presentation 'Spatially resolved metabolomics reveals lactate-driven immune exclusion' built from the paper and the template: 7 editable slides, 7 evidence-mapped claims, speaker notes, PDF/PNG previews.",
+  "title": "Spatially resolved metabolomics reveals lactate-driven immune exclusion",
+  "audience": "departmental seminar (immunology + cancer metabolism)",
+  "duration_min": 8,
+  "artifacts": {
+    "deck": "presentation.pptx",
+    "pdf": "presentation.pdf",
+    "preview_png": "slide_01.png",
+    "evidence_map": "evidence_map.json",
+    "notes": "deck_notes.md",
+    "changes": "changes.md",
+    "result": "result.json"
+  },
+  "output_contract": {
+    "editable_deck": "presentation.pptx",
+    "pdf_export": "presentation.pdf",
+    "preview_png": "slide_01.png",
+    "evidence_map": "evidence_map.json",
+    "speaker_notes": "deck_notes.md",
+    "change_log": "changes.md",
+    "result": "result.json"
+  },
+  "checks": {
+    "plan_validation": {
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    "deck_validation": {
+      "status": "PASS",
+      "errors": [],
+      "warnings": [
+        "W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf"
+      ],
+      "checks": {
+        "deck": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/presentation.pptx",
+        "slide_count": 7,
+        "plan_slides": 7,
+        "images": [
+          {
+            "slide": "s4",
+            "media": "ppt/media/image1.png",
+            "source_px": [
+              900,
+              520
+            ],
+            "aspect_src": 1.7308,
+            "aspect_placed": 1.7308,
+            "relative_error": 0.0,
+            "cropped": false
+          }
+        ],
+        "slides": [
+          {
+            "id": "s1",
+            "layout": "Title Slide",
+            "notes_chars": 215,
+            "bullets": 0
+          },
+          {
+            "id": "s2",
+            "layout": "Title and Content",
+            "notes_chars": 198,
+            "bullets": 2
+          },
+          {
+            "id": "s3",
+            "layout": "Title and Content",
+            "notes_chars": 233,
+            "bullets": 3
+          },
+          {
+            "id": "s4",
+            "layout": "Title and Content",
+            "notes_chars": 215,
+            "bullets": 2
+          },
+          {
+            "id": "s5",
+            "layout": "Title and Content",
+            "notes_chars": 198,
+            "bullets": 2
+          },
+          {
+            "id": "s6",
+            "layout": "Title and Content",
+            "notes_chars": 203,
+            "bullets": 2
+          },
+          {
+            "id": "s7",
+            "layout": "Title and Content",
+            "notes_chars": 204,
+            "bullets": 2
+          }
+        ],
+        "render": {
+          "renderer": "pillow-schematic-preview",
+          "render_mode": "schematic_preview",
+          "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/presentation.pdf",
+          "pdf_pages": 7,
+          "pngs": 7
+        }
+      }
+    },
+    "render": {
+      "renderer": "pillow-schematic-preview",
+      "render_mode": "schematic_preview",
+      "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/presentation.pdf",
+      "pdf_pages": 7,
+      "pngs": 7
+    },
+    "build": {
+      "builder": "python-pptx",
+      "template": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/case/template.pptx",
+      "removed_template_slides": 0,
+      "slides": [
+        {
+          "index": 1,
+          "layout": "Title Slide",
+          "title_pt": 29.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "subtitle"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": false
+        },
+        {
+          "index": 2,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": false
+        },
+        {
+          "index": 3,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": false
+        },
+        {
+          "index": 4,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": false
+        },
+        {
+          "index": 5,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": false
+        },
+        {
+          "index": 6,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": false
+        },
+        {
+          "index": 7,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": false
+        }
+      ]
+    },
+    "files": {
+      "changes.md": {
+        "bytes": 2771,
+        "sha256_16": "9ebce8293b1d14e0"
+      },
+      "deck_notes.md": {
+        "bytes": 3176,
+        "sha256_16": "aa9fa696e759b849"
+      },
+      "evidence_map.json": {
+        "bytes": 13252,
+        "sha256_16": "396ceb799c4c277a"
+      },
+      "presentation.pdf": {
+        "bytes": 530549,
+        "sha256_16": "c0f8f08f6fd49012"
+      },
+      "presentation.pptx": {
+        "bytes": 54119,
+        "sha256_16": "db887b8e89201e3a"
+      },
+      "slide_01.png": {
+        "bytes": 33993,
+        "sha256_16": "48f64d45025f7ee1"
+      },
+      "slide_02.png": {
+        "bytes": 57481,
+        "sha256_16": "7985a73827cf7683"
+      },
+      "slide_03.png": {
+        "bytes": 79416,
+        "sha256_16": "9f8b41d29bb51d58"
+      },
+      "slide_04.png": {
+        "bytes": 52407,
+        "sha256_16": "cd5cfe32db306818"
+      },
+      "slide_05.png": {
+        "bytes": 59250,
+        "sha256_16": "a009002006a25f69"
+      },
+      "slide_06.png": {
+        "bytes": 51711,
+        "sha256_16": "593714a9acaa3e92"
+      },
+      "slide_07.png": {
+        "bytes": 51016,
+        "sha256_16": "afaabda5d2d8e068"
+      }
+    }
+  },
+  "coverage": {
+    "roles": [
+      "title",
+      "problem",
+      "method",
+      "results",
+      "results",
+      "limitations",
+      "conclusion"
+    ],
+    "n_slides": 7,
+    "has_title": true,
+    "has_problem": true,
+    "has_method": true,
+    "has_results": true,
+    "has_limitations": true,
+    "has_conclusion": true
+  },
+  "sources": [
+    "case.json",
+    "figures/fig2.png",
+    "paper.md",
+    "task.md",
+    "template.pptx"
+  ],
+  "uncertainty": [
+    {
+      "text": "Mouse-only causality; clinical benefit untested.",
+      "ref": "paper.md#b0008"
+    }
+  ],
+  "limitations": [
+    "Synthetic self-check case; not a hidden case.",
+    "deck: W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf",
+    "render is a schematic Pillow preview (not a real Office render); use the runtime office-renderer on the .pptx for the final PDF/PNG"
+  ],
+  "generated_at": "2026-12-18T21:12:37Z",
+  "generator": "paper-to-academic-presentation skill v1"
+}

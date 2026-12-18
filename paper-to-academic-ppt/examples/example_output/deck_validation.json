@@ -1,0 +1,79 @@
+{
+  "status": "FAIL",
+  "errors": [
+    "D4 slide s2: no speaker notes in the built deck"
+  ],
+  "warnings": [
+    "W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf"
+  ],
+  "checks": {
+    "deck": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/neg/deck_nonotes.pptx",
+    "slide_count": 7,
+    "plan_slides": 7,
+    "images": [
+      {
+        "slide": "s4",
+        "media": "ppt/media/image1.png",
+        "source_px": [
+          900,
+          520
+        ],
+        "aspect_src": 1.7308,
+        "aspect_placed": 1.7308,
+        "relative_error": 0.0,
+        "cropped": false
+      }
+    ],
+    "slides": [
+      {
+        "id": "s1",
+        "layout": "Title Slide",
+        "notes_chars": 215,
+        "bullets": 0
+      },
+      {
+        "id": "s2",
+        "layout": "Title and Content",
+        "notes_chars": 0,
+        "bullets": 2
+      },
+      {
+        "id": "s3",
+        "layout": "Title and Content",
+        "notes_chars": 233,
+        "bullets": 3
+      },
+      {
+        "id": "s4",
+        "layout": "Title and Content",
+        "notes_chars": 215,
+        "bullets": 2
+      },
+      {
+        "id": "s5",
+        "layout": "Title and Content",
+        "notes_chars": 198,
+        "bullets": 2
+      },
+      {
+        "id": "s6",
+        "layout": "Title and Content",
+        "notes_chars": 203,
+        "bullets": 2
+      },
+      {
+        "id": "s7",
+        "layout": "Title and Content",
+        "notes_chars": 204,
+        "bullets": 2
+      }
+    ],
+    "render": {
+      "renderer": "pillow-schematic-preview",
+      "render_mode": "schematic_preview",
+      "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/out/presentation.pdf",
+      "pdf_pages": 7,
+      "pngs": 7
+    }
+  }
+}

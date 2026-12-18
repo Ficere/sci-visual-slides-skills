@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "warnings": [],
+  "counts": {
+    "slides": 7,
+    "max_slides": 8,
+    "bullets": 13,
+    "layouts_used": [
+      "Title Slide",
+      "Title and Content"
+    ],
+    "roles": [
+      "conclusion",
+      "limitations",
+      "method",
+      "problem",
+      "results",
+      "title"
+    ]
+  },
+  "fits": {
+    "title_start_pt": 32.0,
+    "body_start_pt": 20.0,
+    "min_pt": 12.0
+  }
+}

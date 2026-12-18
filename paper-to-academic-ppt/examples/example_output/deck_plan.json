@@ -1,0 +1,226 @@
+{
+  "case_id": "SELF-PPT-01",
+  "title": "Spatially resolved metabolomics reveals lactate-driven immune exclusion",
+  "audience": "departmental seminar (immunology + cancer metabolism)",
+  "duration_min": 8,
+  "slide_count_max": 8,
+  "title_pt": 32,
+  "body_pt": 20,
+  "min_pt": 12,
+  "page_numbers": true,
+  "footer_text": "Spatially resolved metabolomics | self-check deck",
+  "narrative": {
+    "problem": "Pancreatic tumours exclude cytotoxic T cells; the metabolic signals are unclear.",
+    "gap": "Whether lactate gradients shape T-cell infiltration had not been tested spatially.",
+    "method": "Spatial metabolomics (MALDI-MSI) + multiplex imaging in human and mouse tumours.",
+    "results": "Lactate is 3.2-fold higher in the core; CD8+ T cells are 58% lower in high-lactate regions; MCT1 inhibition restores infiltration 2.1-fold in mice.",
+    "limitations": "Single-centre cohort of 24 patients; causality tested only in mice.",
+    "takeaway": "Blocking lactate transport can re-enable anti-tumour immunity in mice."
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "role": "title",
+      "layout": "Title Slide",
+      "title": "Spatially resolved metabolomics reveals lactate-driven immune exclusion",
+      "subtitle": "Departmental seminar · 8 min · synthetic self-check deck",
+      "bullets": [],
+      "evidence": [
+        {
+          "what": "text",
+          "ref": "case.json#b0001",
+          "quote": "Spatially resolved metabolomics reveals lactate-driven immune exclusion"
+        }
+      ],
+      "notes": "Open by framing the clinical puzzle: pancreatic tumours are immunologically cold. Say that this talk moves from the metabolic signal to a testable intervention, and keep the audience's focus on the spatial evidence."
+    },
+    {
+      "id": "s2",
+      "role": "problem",
+      "layout": "Title and Content",
+      "title": "Why do pancreatic tumours exclude cytotoxic T cells?",
+      "bullets": [
+        {
+          "text": "Pancreatic ductal adenocarcinoma excludes cytotoxic T cells, but the metabolic signals are poorly defined.",
+          "source": "paper.md#b0002",
+          "quote": "Pancreatic ductal adenocarcinoma excludes cytotoxic T cells, but the metabolic signals that drive exclusion are poorly defined."
+        },
+        {
+          "text": "Hypothesis: lactate gradients shape T-cell infiltration.",
+          "source": "paper.md#b0002",
+          "quote": "test whether lactate gradients shape T-cell infiltration."
+        }
+      ],
+      "evidence": [
+        {
+          "what": "section",
+          "label": "Abstract",
+          "ref": "paper.md#b0002",
+          "quote": "Pancreatic ductal adenocarcinoma excludes cytotoxic T cells"
+        }
+      ],
+      "notes": "Emphasise that this is a question about mechanism, not a new therapy yet. Transition: to test the gradient hypothesis we needed spatially resolved metabolites and T-cell markers in the same section."
+    },
+    {
+      "id": "s3",
+      "role": "method",
+      "layout": "Title and Content",
+      "title": "Spatial metabolomics and multiplex imaging in human and mouse tumours",
+      "bullets": [
+        {
+          "text": "MALDI-MSI at 50 um resolution on 10 um fresh-frozen sections.",
+          "source": "paper.md#b0006",
+          "quote": "Tissue sections (10 um) were analysed by MALDI-MSI at 50 um resolution."
+        },
+        {
+          "text": "CD8 by multiplex immunofluorescence; lactate quantified against calibration standards.",
+          "source": "paper.md#b0006",
+          "quote": "CD8 was detected by multiplex immunofluorescence. Lactate concentration was quantified against calibration standards."
+        },
+        {
+          "text": "MCT1 inhibitor AZD3965 given to tumour-bearing mice for 7 days.",
+          "source": "paper.md#b0006",
+          "quote": "MCT1 inhibitor AZD3965 was administered to tumour-bearing mice for 7 days."
+        }
+      ],
+      "evidence": [
+        {
+          "what": "section",
+          "label": "Methods",
+          "ref": "paper.md#b0006"
+        },
+        {
+          "what": "figure",
+          "label": "Figure 1",
+          "ref": "paper.md#b0003"
+        }
+      ],
+      "notes": "If asked about resolution: 50 um pixels can resolve tumour core versus stroma, not single cells, so T-cell density is measured in multiplex images registered to the same section. Transition: the first readout is the lactate gradient."
+    },
+    {
+      "id": "s4",
+      "role": "results",
+      "layout": "Title and Content",
+      "title": "Lactate is 3.2-fold higher in the tumour core",
+      "bullets": [
+        {
+          "text": "Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma (p < 0.001).",
+          "source": "paper.md#b0007",
+          "quote": "Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma (p < 0.001)."
+        },
+        {
+          "text": "Gradient quantified in n = 24 patients.",
+          "source": "paper.md#b0004",
+          "quote": "n = 24 patients"
+        }
+      ],
+      "evidence": [
+        {
+          "what": "figure",
+          "label": "Figure 2",
+          "ref": "paper.md#b0004"
+        },
+        {
+          "what": "section",
+          "label": "Results",
+          "ref": "paper.md#b0007"
+        }
+      ],
+      "visuals": [
+        {
+          "file": "figures/fig2.png",
+          "caption": "Figure 2 | Lactate gradients across tumour regions (n = 24 patients).",
+          "source_ref": "paper.md#b0004"
+        }
+      ],
+      "notes": "Walk the audience across the bars from stroma to core before quoting the 3.2-fold number. Mention that p < 0.001 comes from the paired regional comparison and that the cohort table lists stage distribution if asked."
+    },
+    {
+      "id": "s5",
+      "role": "results",
+      "layout": "Title and Content",
+      "title": "CD8+ T cells are 58% lower in high-lactate regions",
+      "bullets": [
+        {
+          "text": "CD8+ T cells were 58% lower in high-lactate regions than in low-lactate regions.",
+          "source": "paper.md#b0007",
+          "quote": "CD8+ T cells were 58% lower in high-lactate regions than in low-lactate regions."
+        },
+        {
+          "text": "In mice, MCT1 inhibition restored T-cell infiltration by 2.1-fold.",
+          "source": "paper.md#b0007",
+          "quote": "In mice, MCT1 inhibition restored T-cell infiltration by 2.1-fold."
+        }
+      ],
+      "evidence": [
+        {
+          "what": "section",
+          "label": "Results",
+          "ref": "paper.md#b0007"
+        }
+      ],
+      "notes": "Separate association from intervention: the human data show spatial association, while the rescue experiment in mice is causal evidence. Pause before the MCT1 result and flag that it is preclinical."
+    },
+    {
+      "id": "s6",
+      "role": "limitations",
+      "layout": "Title and Content",
+      "title": "Single-centre cohort and mouse-only causality",
+      "bullets": [
+        {
+          "text": "Cohort: 24 patients from a single centre.",
+          "source": "paper.md#b0008",
+          "quote": "The cohort included 24 patients from a single centre"
+        },
+        {
+          "text": "Causality tested only in mouse models; clinical benefit of MCT1 inhibition untested.",
+          "source": "paper.md#b0008",
+          "quote": "causality was tested only in mouse models; clinical benefit of MCT1 inhibition remains untested."
+        }
+      ],
+      "evidence": [
+        {
+          "what": "section",
+          "label": "Limitations",
+          "ref": "paper.md#b0008"
+        }
+      ],
+      "notes": "Anticipate the reviewer question about generalisability: a single centre and a small cohort limit external validity, and the rescue is preclinical. Transition to what would be needed for a clinical test."
+    },
+    {
+      "id": "s7",
+      "role": "conclusion",
+      "layout": "Title and Content",
+      "title": "Blocking lactate transport can re-enable anti-tumour immunity",
+      "bullets": [
+        {
+          "text": "Lactate accumulation is associated with T-cell exclusion in pancreatic cancer.",
+          "source": "paper.md#b0009",
+          "quote": "Lactate accumulation is associated with T-cell exclusion in pancreatic cancer"
+        },
+        {
+          "text": "Blocking lactate transport can re-enable anti-tumour immunity in mice.",
+          "source": "paper.md#b0009",
+          "quote": "blocking lactate transport can re-enable anti-tumour immunity in mice."
+        }
+      ],
+      "evidence": [
+        {
+          "what": "section",
+          "label": "Conclusion",
+          "ref": "paper.md#b0009"
+        }
+      ],
+      "notes": "Close on the two-part take-home: spatial association in patients plus a causal rescue in mice. Offer the next step as a biomarker-stratified trial of MCT1 inhibition and invite questions about the cohort."
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "Mouse-only causality; clinical benefit untested.",
+      "ref": "paper.md#b0008"
+    }
+  ],
+  "limitations": [
+    "Synthetic self-check case; not a hidden case."
+  ]
+}

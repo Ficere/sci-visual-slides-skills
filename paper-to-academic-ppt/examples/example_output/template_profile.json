@@ -1,0 +1,771 @@
+{
+  "file": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/case/template.pptx",
+  "size": {
+    "cx": 9144000,
+    "cy": 6858000,
+    "width_in": 10.0,
+    "height_in": 7.5
+  },
+  "masters": [
+    {
+      "part": "ppt/slideMasters/slideMaster1.xml",
+      "placeholders": [
+        {
+          "name": "Title Placeholder 1",
+          "type": "title",
+          "idx": "0",
+          "x": 457200,
+          "y": 274638,
+          "w": 8229600,
+          "h": 1143000,
+          "empty": false
+        },
+        {
+          "name": "Text Placeholder 2",
+          "type": "body",
+          "idx": "1",
+          "x": 457200,
+          "y": 1600200,
+          "w": 8229600,
+          "h": 4525963,
+          "empty": false
+        },
+        {
+          "name": "Date Placeholder 3",
+          "type": "dt",
+          "idx": "2",
+          "x": 457200,
+          "y": 6356350,
+          "w": 2133600,
+          "h": 365125,
+          "empty": false
+        },
+        {
+          "name": "Footer Placeholder 4",
+          "type": "ftr",
+          "idx": "3",
+          "x": 3124200,
+          "y": 6356350,
+          "w": 2895600,
+          "h": 365125,
+          "empty": true
+        },
+        {
+          "name": "Slide Number Placeholder 5",
+          "type": "sldNum",
+          "idx": "4",
+          "x": 6553200,
+          "y": 6356350,
+          "w": 2133600,
+          "h": 365125,
+          "empty": false
+        }
+      ],
+      "layouts": [
+        {
+          "part": "ppt/slideLayouts/slideLayout1.xml",
+          "name": "Title Slide",
+          "type": "title",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "ctrTitle",
+              "idx": "0",
+              "x": 685800,
+              "y": 2130425,
+              "w": 7772400,
+              "h": 1470025,
+              "empty": false
+            },
+            {
+              "name": "Subtitle 2",
+              "type": "subTitle",
+              "idx": "1",
+              "x": 1371600,
+              "y": 3886200,
+              "w": 6400800,
+              "h": 1752600,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout2.xml",
+          "name": "Title and Content",
+          "type": "obj",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout3.xml",
+          "name": "Section Header",
+          "type": "secHead",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 722313,
+              "y": 4406900,
+              "w": 7772400,
+              "h": 1362075,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 722313,
+              "y": 2906713,
+              "w": 7772400,
+              "h": 1500187,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout4.xml",
+          "name": "Two Content",
+          "type": "twoObj",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 1600200,
+              "w": 4038600,
+              "h": 4525963,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 4648200,
+              "y": 1600200,
+              "w": 4038600,
+              "h": 4525963,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 4",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 5",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 6",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout5.xml",
+          "name": "Comparison",
+          "type": "twoTxTwoObj",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 1535113,
+              "w": 4040188,
+              "h": 639762,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 457200,
+              "y": 2174875,
+              "w": 4040188,
+              "h": 3951288,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 4",
+              "type": "body",
+              "idx": "3",
+              "x": 4645025,
+              "y": 1535113,
+              "w": 4041775,
+              "h": 639762,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 5",
+              "type": "body",
+              "idx": "4",
+              "x": 4645025,
+              "y": 2174875,
+              "w": 4041775,
+              "h": 3951288,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 6",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 7",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 8",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout6.xml",
+          "name": "Title Only",
+          "type": "titleOnly",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 2",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 3",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 4",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout7.xml",
+          "name": "Blank",
+          "type": "blank",
+          "placeholders": [
+            {
+              "name": "Date Placeholder 1",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 2",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 3",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout8.xml",
+          "name": "Content with Caption",
+          "type": "objTx",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 457200,
+              "y": 273050,
+              "w": 3008313,
+              "h": 1162050,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 3575050,
+              "y": 273050,
+              "w": 5111750,
+              "h": 5853113,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 457200,
+              "y": 1435100,
+              "w": 3008313,
+              "h": 4691063,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 4",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 5",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 6",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout9.xml",
+          "name": "Picture with Caption",
+          "type": "picTx",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 1792288,
+              "y": 4800600,
+              "w": 5486400,
+              "h": 566738,
+              "empty": false
+            },
+            {
+              "name": "Picture Placeholder 2",
+              "type": "pic",
+              "idx": "1",
+              "x": 1792288,
+              "y": 612775,
+              "w": 5486400,
+              "h": 4114800,
+              "empty": true
+            },
+            {
+              "name": "Text Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 1792288,
+              "y": 5367338,
+              "w": 5486400,
+              "h": 804862,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 4",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 5",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 6",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout10.xml",
+          "name": "Title and Vertical Text",
+          "type": "vertTx",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Vertical Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout11.xml",
+          "name": "Vertical Title and Text",
+          "type": "vertTitleAndTx",
+          "placeholders": [
+            {
+              "name": "Vertical Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 6629400,
+              "y": 274638,
+              "w": 2057400,
+              "h": 5851525,
+              "empty": false
+            },
+            {
+              "name": "Vertical Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 274638,
+              "w": 6019800,
+              "h": 5851525,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": null,
+              "y": null,
+              "w": null,
+              "h": null,
+              "empty": false
+            }
+          ]
+        }
+      ],
+      "font_sizes": {
+        "title": 44.0,
+        "body": 32.0,
+        "other": 18.0
+      },
+      "theme": {
+        "fonts": {
+          "major": "Calibri",
+          "minor": "Calibri"
+        },
+        "colors": {
+          "dk1": "windowText",
+          "lt1": "window",
+          "dk2": "1F497D",
+          "lt2": "EEECE1",
+          "accent1": "4F81BD",
+          "accent2": "C0504D",
+          "accent3": "9BBB59",
+          "accent4": "8064A2",
+          "accent5": "4BACC6",
+          "accent6": "F79646",
+          "hlink": "0000FF",
+          "folHlink": "800080"
+        },
+        "part": "ppt/theme/theme1.xml"
+      }
+    }
+  ],
+  "slides": [],
+  "slide_count": 0,
+  "layout_names": {
+    "ppt/slideLayouts/slideLayout1.xml": "Title Slide",
+    "ppt/slideLayouts/slideLayout2.xml": "Title and Content",
+    "ppt/slideLayouts/slideLayout3.xml": "Section Header",
+    "ppt/slideLayouts/slideLayout4.xml": "Two Content",
+    "ppt/slideLayouts/slideLayout5.xml": "Comparison",
+    "ppt/slideLayouts/slideLayout6.xml": "Title Only",
+    "ppt/slideLayouts/slideLayout7.xml": "Blank",
+    "ppt/slideLayouts/slideLayout8.xml": "Content with Caption",
+    "ppt/slideLayouts/slideLayout9.xml": "Picture with Caption",
+    "ppt/slideLayouts/slideLayout10.xml": "Title and Vertical Text",
+    "ppt/slideLayouts/slideLayout11.xml": "Vertical Title and Text"
+  },
+  "theme_parts": [
+    "ppt/theme/theme1.xml"
+  ],
+  "notes_slides": 0,
+  "path": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-c7b80f0d/work/selfcheck/case/template.pptx"
+}

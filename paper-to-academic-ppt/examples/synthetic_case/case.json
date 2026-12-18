@@ -1,0 +1,18 @@
+{
+  "case_id": "SELF-PPT-01",
+  "title": "Spatially resolved metabolomics reveals lactate-driven immune exclusion",
+  "audience": "departmental seminar (immunology + cancer metabolism)",
+  "duration_min": 8,
+  "max_slides": 8,
+  "template": "template.pptx",
+  "paper": "paper.md",
+  "output_contract": {
+    "editable_deck": "editable PPTX built from the template",
+    "pdf_export": "PDF render of the deck",
+    "preview_png": "PNG preview of the first slide",
+    "evidence_map": "slide-level evidence mapping",
+    "speaker_notes": "presenter notes",
+    "change_log": "template/layout adaptation and change log",
+    "result": "structured result with case_id and output_contract fields"
+  }
+}
