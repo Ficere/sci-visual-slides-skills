@@ -1,0 +1,130 @@
+{
+  "case_id": "SELF-GA-01",
+  "status": "ok",
+  "summary": "Editable single-page graphical abstract 'C1 inhibits K1 and reduces breast-cancer cell migration' with 5 panels, 4 entities, 4 relations, 1 data charts; SVG source + PNG/PDF exports + element-level source map.",
+  "title": "C1 inhibits K1 and reduces breast-cancer cell migration",
+  "artifacts": {
+    "svg": "graphical_abstract.svg",
+    "png": "graphical_abstract.png",
+    "pdf": "graphical_abstract.pdf",
+    "source_map": "source_map.json",
+    "edit_log": "edit_log.md",
+    "result": "result.json"
+  },
+  "output_contract": {
+    "editable_source": "graphical_abstract.svg",
+    "preview_png": "graphical_abstract.png",
+    "print_pdf": "graphical_abstract.pdf",
+    "source_map": "source_map.json",
+    "edit_log": "edit_log.md",
+    "result": "result.json"
+  },
+  "checks": {
+    "svg": {
+      "file": "graphical_abstract.svg",
+      "bytes": 28276,
+      "text_elements": 71,
+      "layers": 8,
+      "data_refs": 71,
+      "live_text": true,
+      "layered": true
+    },
+    "png": {
+      "file": "graphical_abstract.png",
+      "bytes": 310502,
+      "pixels": [
+        3200,
+        2000
+      ],
+      "route": "pillow"
+    },
+    "pdf": {
+      "file": "graphical_abstract.pdf",
+      "bytes": 397292,
+      "pages": 1,
+      "route": "pillow(raster_fallback)"
+    }
+  },
+  "validation": {
+    "status": "PASS",
+    "errors": [],
+    "warnings": []
+  },
+  "layout": {
+    "canvas": {
+      "width": 1600,
+      "height": 1000,
+      "orientation": "landscape"
+    },
+    "panels": [
+      {
+        "id": "p1",
+        "role": "question",
+        "title": "Research question",
+        "x": 40,
+        "y": 124.7,
+        "w": 258.3,
+        "h": 777.3
+      },
+      {
+        "id": "p2",
+        "role": "method",
+        "title": "Approach",
+        "x": 314.3,
+        "y": 124.7,
+        "w": 281.8,
+        "h": 777.3
+      },
+      {
+        "id": "p3",
+        "role": "diagram",
+        "title": "Mechanism",
+        "x": 612.1,
+        "y": 124.7,
+        "w": 281.8,
+        "h": 777.3
+      },
+      {
+        "id": "p4",
+        "role": "results",
+        "title": "Key results",
+        "x": 909.9,
+        "y": 124.7,
+        "w": 375.7,
+        "h": 777.3
+      },
+      {
+        "id": "p5",
+        "role": "conclusion",
+        "title": "Conclusion",
+        "x": 1301.7,
+        "y": 124.7,
+        "w": 258.3,
+        "h": 777.3
+      }
+    ],
+    "overflow": []
+  },
+  "sources": [
+    {
+      "file": "data/calcium.csv",
+      "role": "input material"
+    },
+    {
+      "file": "sources.md",
+      "role": "input material"
+    }
+  ],
+  "uncertainty": [
+    {
+      "text": "Migration measured in a single cell line; in vivo efficacy not tested.",
+      "source": "sources.md#b0006",
+      "quote": "Migration was measured in a single cell line; in vivo efficacy was not tested."
+    }
+  ],
+  "limitations": [
+    "Synthetic self-check case; not a hidden case."
+  ],
+  "generated_at": "2026-12-18T21:07:24Z",
+  "generator": "editable-graphical-abstract skill v1"
+}

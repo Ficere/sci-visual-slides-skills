@@ -1,0 +1,20 @@
+{
+  "case_id": "SELF-GA-01",
+  "title": "Compound C1 inhibits K1 and reduces breast-cancer cell migration",
+  "task": "Create an editable single-page graphical abstract (Figure 3) from the primary source text and the calcium-influx data.",
+  "output_contract": {
+    "editable_source": "editable layered SVG source of the graphical abstract",
+    "preview_png": "PNG preview of the graphical abstract",
+    "print_pdf": "PDF export",
+    "source_map": "element-to-source mapping",
+    "edit_log": "change and version record",
+    "result": "structured result with case_id and output_contract fields"
+  },
+  "constraints": {
+    "canvas": {
+      "width": 1600,
+      "height": 1000,
+      "orientation": "landscape"
+    }
+  }
+}

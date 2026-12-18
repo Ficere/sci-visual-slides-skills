@@ -1,0 +1,269 @@
+{
+  "case_id": "SELF-GA-01",
+  "model_version": 1,
+  "elements": [
+    {
+      "id": "narrative.question",
+      "type": "question",
+      "label": "Does inhibiting kinase K1 with compound C1 reduce migration of MDA-MB-231 breast cancer cells?",
+      "source": "sources.md#b0002",
+      "quote": "Does pharmacological inhibition of kinase K1 reduce migration of MDA-MB-231 breast cancer cells?",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Research question. Does pharmacological inhibition of kinase K1 reduce migration of MDA-MB-231 breast cancer cells?"
+    },
+    {
+      "id": "method.1",
+      "type": "method",
+      "label": "Treat cells",
+      "source": "sources.md#b0003",
+      "quote": "MDA-MB-231 cells were treated with compound C1 (10 uM) or vehicle for 24 h.",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Methods. MDA-MB-231 cells were treated with compound C1 (10 uM) or vehicle for 24 h. Migration was measured by scratch assay (n = 3 independent experiments). Cytosolic calcium influx was measured with Fluo-4 at 0, 1, 3 and 10 uM C1."
+    },
+    {
+      "id": "method.2",
+      "type": "method",
+      "label": "Measure migration",
+      "source": "sources.md#b0003",
+      "quote": "Migration was measured by scratch assay (n = 3 independent experiments).",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Methods. MDA-MB-231 cells were treated with compound C1 (10 uM) or vehicle for 24 h. Migration was measured by scratch assay (n = 3 independent experiments). Cytosolic calcium influx was measured with Fluo-4 at 0, 1, 3 and 10 uM C1."
+    },
+    {
+      "id": "method.3",
+      "type": "method",
+      "label": "Measure calcium",
+      "source": "sources.md#b0003",
+      "quote": "Cytosolic calcium influx was measured with Fluo-4 at 0, 1, 3 and 10 uM C1.",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Methods. MDA-MB-231 cells were treated with compound C1 (10 uM) or vehicle for 24 h. Migration was measured by scratch assay (n = 3 independent experiments). Cytosolic calcium influx was measured with Fluo-4 at 0, 1, 3 and 10 uM C1."
+    },
+    {
+      "id": "result.1",
+      "type": "result",
+      "label": "Migration vs vehicle",
+      "source": "sources.md#b0004",
+      "quote": "C1 reduced migration by 62% versus vehicle",
+      "resolved": true,
+      "value": "62 % reduction",
+      "resolved_preview": "Results. C1 reduced migration by 62% versus vehicle (p < 0.01). Calcium influx increased 2.4-fold at 10 uM C1, with a dose-dependent increase from 1.0-fold at 0 uM to 2.4-fold at 10 uM. Cell viability was 98% of control at 10 uM."
+    },
+    {
+      "id": "result.2",
+      "type": "result",
+      "label": "Ca2+ influx at 10 uM",
+      "source": "sources.md#b0004",
+      "quote": "Calcium influx increased 2.4-fold at 10 uM C1",
+      "resolved": true,
+      "value": "2.4 fold",
+      "resolved_preview": "Results. C1 reduced migration by 62% versus vehicle (p < 0.01). Calcium influx increased 2.4-fold at 10 uM C1, with a dose-dependent increase from 1.0-fold at 0 uM to 2.4-fold at 10 uM. Cell viability was 98% of control at 10 uM."
+    },
+    {
+      "id": "result.3",
+      "type": "result",
+      "label": "Viability at 10 uM",
+      "source": "sources.md#b0004",
+      "quote": "Cell viability was 98% of control at 10 uM.",
+      "resolved": true,
+      "value": "98 % of control",
+      "resolved_preview": "Results. C1 reduced migration by 62% versus vehicle (p < 0.01). Calcium influx increased 2.4-fold at 10 uM C1, with a dose-dependent increase from 1.0-fold at 0 uM to 2.4-fold at 10 uM. Cell viability was 98% of control at 10 uM."
+    },
+    {
+      "id": "narrative.conclusion",
+      "type": "conclusion",
+      "label": "K1 inhibition with C1 reduces migration without cytotoxicity, supporting K1 as a target.",
+      "source": "sources.md#b0005",
+      "quote": "Inhibiting K1 with C1 reduces breast cancer cell migration without cytotoxicity, supporting K1 as a therapeutic target.",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Conclusion. Inhibiting K1 with C1 reduces breast cancer cell migration without cytotoxicity, supporting K1 as a therapeutic target."
+    },
+    {
+      "id": "c1",
+      "type": "entity",
+      "label": "Compound C1",
+      "source": "sources.md#b0003",
+      "quote": "compound C1 (10 uM)",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Methods. MDA-MB-231 cells were treated with compound C1 (10 uM) or vehicle for 24 h. Migration was measured by scratch assay (n = 3 independent experiments). Cytosolic calcium influx was measured with Fluo-4 at 0, 1, 3 and 10 uM C1."
+    },
+    {
+      "id": "k1",
+      "type": "entity",
+      "label": "Kinase K1",
+      "source": "sources.md#b0002",
+      "quote": "kinase K1",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Research question. Does pharmacological inhibition of kinase K1 reduce migration of MDA-MB-231 breast cancer cells?"
+    },
+    {
+      "id": "ca",
+      "type": "entity",
+      "label": "Ca2+ influx",
+      "source": "sources.md#b0004",
+      "quote": "Calcium influx increased 2.4-fold",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Results. C1 reduced migration by 62% versus vehicle (p < 0.01). Calcium influx increased 2.4-fold at 10 uM C1, with a dose-dependent increase from 1.0-fold at 0 uM to 2.4-fold at 10 uM. Cell viability was 98% of control at 10 uM."
+    },
+    {
+      "id": "mig",
+      "type": "entity",
+      "label": "Cell migration",
+      "source": "sources.md#b0004",
+      "quote": "C1 reduced migration by 62%",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Results. C1 reduced migration by 62% versus vehicle (p < 0.01). Calcium influx increased 2.4-fold at 10 uM C1, with a dose-dependent increase from 1.0-fold at 0 uM to 2.4-fold at 10 uM. Cell viability was 98% of control at 10 uM."
+    },
+    {
+      "id": "r1",
+      "type": "relation",
+      "label": "c1 --inhibits--> k1",
+      "source": "sources.md#b0002",
+      "quote": "inhibition of kinase K1",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Research question. Does pharmacological inhibition of kinase K1 reduce migration of MDA-MB-231 breast cancer cells?"
+    },
+    {
+      "id": "r2",
+      "type": "relation",
+      "label": "c1 --increases--> ca",
+      "source": "sources.md#b0004",
+      "quote": "Calcium influx increased 2.4-fold",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Results. C1 reduced migration by 62% versus vehicle (p < 0.01). Calcium influx increased 2.4-fold at 10 uM C1, with a dose-dependent increase from 1.0-fold at 0 uM to 2.4-fold at 10 uM. Cell viability was 98% of control at 10 uM."
+    },
+    {
+      "id": "r3",
+      "type": "relation",
+      "label": "k1 --promotes--> mig",
+      "source": "sources.md#b0002",
+      "quote": "reduce migration of MDA-MB-231 breast cancer cells",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Research question. Does pharmacological inhibition of kinase K1 reduce migration of MDA-MB-231 breast cancer cells?"
+    },
+    {
+      "id": "r4",
+      "type": "relation",
+      "label": "c1 --reduces--> mig",
+      "source": "sources.md#b0004",
+      "quote": "C1 reduced migration by 62%",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Results. C1 reduced migration by 62% versus vehicle (p < 0.01). Calcium influx increased 2.4-fold at 10 uM C1, with a dose-dependent increase from 1.0-fold at 0 uM to 2.4-fold at 10 uM. Cell viability was 98% of control at 10 uM."
+    },
+    {
+      "id": "p1",
+      "type": "panel",
+      "label": "Research question",
+      "source": "sources.md#b0002",
+      "quote": null,
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Research question. Does pharmacological inhibition of kinase K1 reduce migration of MDA-MB-231 breast cancer cells?"
+    },
+    {
+      "id": "p5",
+      "type": "panel",
+      "label": "Conclusion",
+      "source": "sources.md#b0005",
+      "quote": null,
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Conclusion. Inhibiting K1 with C1 reduces breast cancer cell migration without cytotoxicity, supporting K1 as a therapeutic target."
+    },
+    {
+      "id": "uncertainty.1",
+      "type": "uncertainty",
+      "label": "Migration measured in a single cell line; in vivo efficacy not tested.",
+      "source": "sources.md#b0006",
+      "quote": "Migration was measured in a single cell line; in vivo efficacy was not tested.",
+      "resolved": true,
+      "value": null,
+      "resolved_preview": "Limitations. Migration was measured in a single cell line; in vivo efficacy was not tested."
+    }
+  ],
+  "charts": [
+    {
+      "chart_id": "c_ca",
+      "data_file": "data/calcium.csv",
+      "x": "dose_uM",
+      "y": "calcium_ratio",
+      "series": null,
+      "aggregate": "mean",
+      "error": "sd",
+      "unit": "fold vs vehicle",
+      "labels": [
+        "0",
+        "1",
+        "3",
+        "10"
+      ],
+      "values": [
+        1.0,
+        1.3,
+        1.8,
+        2.4
+      ],
+      "errors": [
+        0.034641016151377574,
+        0.043588989435406775,
+        0.050000000000000044,
+        0.08000000000000007
+      ],
+      "n_rows_used": 12,
+      "n_per_group": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "source_ref": "data/calcium.csv#table",
+      "note": "values recomputed from the source data file by chart_data.py"
+    }
+  ],
+  "files": [
+    {
+      "path": "case.json",
+      "kind": "text",
+      "route": "text",
+      "sha256": "5458caa2588c134f793d503d3cd72d9d1381e60221524de795ae097ddfe7e878",
+      "blocks": 1,
+      "has_table": false
+    },
+    {
+      "path": "data/calcium.csv",
+      "kind": "table",
+      "route": "text",
+      "sha256": "2e9a821cafdb9c023a4032d8ed60770a8d72b1c0200e239c1aa1ba0111d32697",
+      "blocks": 0,
+      "has_table": true
+    },
+    {
+      "path": "sources.md",
+      "kind": "text",
+      "route": "text",
+      "sha256": "5637f1c2345aec4181e9ab7f5d03d2ae89b04cf9b43a045a013ea1b5bea0040b",
+      "blocks": 6,
+      "has_table": false
+    },
+    {
+      "path": "task.md",
+      "kind": "text",
+      "route": "text",
+      "sha256": "75f3d35b676d01c6c262e082749308bcef554cad7250d81a7aac44dd5964ca86",
+      "blocks": 2,
+      "has_table": false
+    }
+  ]
+}

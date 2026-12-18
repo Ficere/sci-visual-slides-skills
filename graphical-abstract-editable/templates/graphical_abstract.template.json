@@ -1,0 +1,41 @@
+{
+  "case_id": "<from case.json>",
+  "version": 1,
+  "title": "<one-line title>",
+  "subtitle": "<optional subtitle>",
+  "canvas": {"width": 1600, "height": 1000, "orientation": "landscape"},
+  "narrative": {
+    "question": {"text": "<research question>", "source": "paper.pdf#b0002", "quote": "<verbatim>"},
+    "methods": [
+      {"label": "<step>", "detail": "<condition/parameter>", "source": "paper.pdf#b0003", "quote": "<verbatim>"}
+    ],
+    "results": [
+      {"label": "<metric>", "value": "<number as printed>", "unit": "<unit>", "source": "paper.pdf#b0004", "quote": "<verbatim>"}
+    ],
+    "conclusion": {"text": "<conclusion with conditions>", "source": "paper.pdf#b0005", "quote": "<verbatim>"}
+  },
+  "panels": [
+    {"id": "p1", "role": "question", "title": "Research question", "weight": 0.22, "source": "paper.pdf#b0002"},
+    {"id": "p2", "role": "method", "title": "Approach", "weight": 0.24},
+    {"id": "p3", "role": "diagram", "title": "Mechanism", "weight": 0.24},
+    {"id": "p4", "role": "results", "title": "Key results", "weight": 0.32},
+    {"id": "p5", "role": "conclusion", "title": "Conclusion", "weight": 0.22, "source": "paper.pdf#b0005"}
+  ],
+  "entities": [
+    {"id": "e1", "label": "<entity label>", "kind": "<protein|cell|compound|...>", "panel": "p3", "source": "paper.pdf#b0003", "quote": "<verbatim>"}
+  ],
+  "relations": [
+    {"id": "r1", "from": "e1", "to": "e2", "label": "<verb>", "effect": "inhibit", "style": "inhibit", "panel": "p3", "source": "paper.pdf#b0004", "quote": "<verbatim>"}
+  ],
+  "charts": [
+    {"id": "c1", "panel": "p4", "type": "bar", "title": "<what is plotted (mean ± SD, n=)>",
+     "data_file": "data/values.csv", "x": "<x column>", "y": "<y column>", "series": null,
+     "aggregate": "mean", "error": "sd", "sort": "x", "unit": "<unit>",
+     "source": "data/values.csv#table"}
+  ],
+  "color_map": {"legend": [{"label": "<category>", "color": "#0072B2", "pattern": "solid"}]},
+  "caption": {"text": "<figure caption incl. data file + aggregation>", "source": "paper.pdf#b0004"},
+  "uncertainty": [{"text": "<limitation from the material>", "source": "paper.pdf#b0006", "quote": "<verbatim>"}],
+  "sources": ["paper.pdf#b0002", "paper.pdf#b0003", "data/values.csv#table"],
+  "limitations": []
+}

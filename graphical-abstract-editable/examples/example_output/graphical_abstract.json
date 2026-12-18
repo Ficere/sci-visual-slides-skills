@@ -1,0 +1,227 @@
+{
+  "case_id": "SELF-GA-01",
+  "version": 1,
+  "title": "C1 inhibits K1 and reduces breast-cancer cell migration",
+  "subtitle": "Figure 3 · MDA-MB-231 scratch assay + Fluo-4 calcium influx",
+  "canvas": {
+    "width": 1600,
+    "height": 1000,
+    "orientation": "landscape"
+  },
+  "narrative": {
+    "question": {
+      "text": "Does inhibiting kinase K1 with compound C1 reduce migration of MDA-MB-231 breast cancer cells?",
+      "source": "sources.md#b0002",
+      "quote": "Does pharmacological inhibition of kinase K1 reduce migration of MDA-MB-231 breast cancer cells?"
+    },
+    "methods": [
+      {
+        "label": "Treat cells",
+        "detail": "MDA-MB-231 cells + C1 (10 uM) or vehicle, 24 h",
+        "source": "sources.md#b0003",
+        "quote": "MDA-MB-231 cells were treated with compound C1 (10 uM) or vehicle for 24 h."
+      },
+      {
+        "label": "Measure migration",
+        "detail": "Scratch assay, n = 3 independent experiments",
+        "source": "sources.md#b0003",
+        "quote": "Migration was measured by scratch assay (n = 3 independent experiments)."
+      },
+      {
+        "label": "Measure calcium",
+        "detail": "Fluo-4 at 0, 1, 3 and 10 uM C1",
+        "source": "sources.md#b0003",
+        "quote": "Cytosolic calcium influx was measured with Fluo-4 at 0, 1, 3 and 10 uM C1."
+      }
+    ],
+    "results": [
+      {
+        "label": "Migration vs vehicle",
+        "value": "62",
+        "unit": "% reduction",
+        "source": "sources.md#b0004",
+        "quote": "C1 reduced migration by 62% versus vehicle"
+      },
+      {
+        "label": "Ca2+ influx at 10 uM",
+        "value": "2.4",
+        "unit": "fold",
+        "source": "sources.md#b0004",
+        "quote": "Calcium influx increased 2.4-fold at 10 uM C1"
+      },
+      {
+        "label": "Viability at 10 uM",
+        "value": "98",
+        "unit": "% of control",
+        "source": "sources.md#b0004",
+        "quote": "Cell viability was 98% of control at 10 uM."
+      }
+    ],
+    "conclusion": {
+      "text": "K1 inhibition with C1 reduces migration without cytotoxicity, supporting K1 as a target.",
+      "source": "sources.md#b0005",
+      "quote": "Inhibiting K1 with C1 reduces breast cancer cell migration without cytotoxicity, supporting K1 as a therapeutic target."
+    }
+  },
+  "panels": [
+    {
+      "id": "p1",
+      "role": "question",
+      "title": "Research question",
+      "weight": 0.22,
+      "source": "sources.md#b0002"
+    },
+    {
+      "id": "p2",
+      "role": "method",
+      "title": "Approach",
+      "weight": 0.24
+    },
+    {
+      "id": "p3",
+      "role": "diagram",
+      "title": "Mechanism",
+      "weight": 0.24
+    },
+    {
+      "id": "p4",
+      "role": "results",
+      "title": "Key results",
+      "weight": 0.32
+    },
+    {
+      "id": "p5",
+      "role": "conclusion",
+      "title": "Conclusion",
+      "weight": 0.22,
+      "source": "sources.md#b0005"
+    }
+  ],
+  "entities": [
+    {
+      "id": "c1",
+      "label": "Compound C1",
+      "kind": "compound",
+      "panel": "p3",
+      "source": "sources.md#b0003",
+      "quote": "compound C1 (10 uM)"
+    },
+    {
+      "id": "k1",
+      "label": "Kinase K1",
+      "kind": "protein",
+      "panel": "p3",
+      "source": "sources.md#b0002",
+      "quote": "kinase K1"
+    },
+    {
+      "id": "ca",
+      "label": "Ca2+ influx",
+      "kind": "ion",
+      "panel": "p3",
+      "source": "sources.md#b0004",
+      "quote": "Calcium influx increased 2.4-fold"
+    },
+    {
+      "id": "mig",
+      "label": "Cell migration",
+      "kind": "phenotype",
+      "panel": "p3",
+      "source": "sources.md#b0004",
+      "quote": "C1 reduced migration by 62%"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "from": "c1",
+      "to": "k1",
+      "label": "inhibits",
+      "effect": "inhibit",
+      "style": "inhibit",
+      "panel": "p3",
+      "source": "sources.md#b0002",
+      "quote": "inhibition of kinase K1"
+    },
+    {
+      "id": "r2",
+      "from": "c1",
+      "to": "ca",
+      "label": "increases",
+      "effect": "activate",
+      "style": "arrow",
+      "panel": "p3",
+      "source": "sources.md#b0004",
+      "quote": "Calcium influx increased 2.4-fold"
+    },
+    {
+      "id": "r3",
+      "from": "k1",
+      "to": "mig",
+      "label": "promotes",
+      "effect": "activate",
+      "style": "arrow",
+      "panel": "p3",
+      "source": "sources.md#b0002",
+      "quote": "reduce migration of MDA-MB-231 breast cancer cells"
+    },
+    {
+      "id": "r4",
+      "from": "c1",
+      "to": "mig",
+      "label": "reduces",
+      "effect": "inhibit",
+      "style": "dashed",
+      "panel": "p3",
+      "source": "sources.md#b0004",
+      "quote": "C1 reduced migration by 62%"
+    }
+  ],
+  "charts": [
+    {
+      "id": "c_ca",
+      "panel": "p4",
+      "type": "bar",
+      "title": "Ca2+ influx vs C1 dose (mean ± SD, n = 3)",
+      "data_file": "data/calcium.csv",
+      "x": "dose_uM",
+      "y": "calcium_ratio",
+      "aggregate": "mean",
+      "error": "sd",
+      "sort": "x",
+      "unit": "fold vs vehicle",
+      "source": "data/calcium.csv#table"
+    }
+  ],
+  "color_map": {
+    "legend": [
+      {
+        "label": "Ca2+ influx (bar)",
+        "color": "#C8641E",
+        "pattern": "solid"
+      }
+    ]
+  },
+  "uncertainty": [
+    {
+      "text": "Migration measured in a single cell line; in vivo efficacy not tested.",
+      "source": "sources.md#b0006",
+      "quote": "Migration was measured in a single cell line; in vivo efficacy was not tested."
+    }
+  ],
+  "caption": {
+    "text": "Figure 3 (synthetic self-check). C1 inhibits K1, raises Ca2+ influx and reduces MDA-MB-231 migration; bar chart recomputed from data/calcium.csv (mean ± SD, n = 3).",
+    "source": "sources.md#b0004"
+  },
+  "sources": [
+    "sources.md#b0002",
+    "sources.md#b0003",
+    "sources.md#b0004",
+    "sources.md#b0005",
+    "sources.md#b0006",
+    "data/calcium.csv#table"
+  ],
+  "limitations": [
+    "Synthetic self-check case; not a hidden case."
+  ]
+}

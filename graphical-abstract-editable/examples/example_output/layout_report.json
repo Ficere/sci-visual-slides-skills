@@ -1,0 +1,98 @@
+{
+  "canvas": {
+    "width": 1600,
+    "height": 1000,
+    "orientation": "landscape"
+  },
+  "panels": [
+    {
+      "id": "p1",
+      "role": "question",
+      "title": "Research question",
+      "x": 40,
+      "y": 124.7,
+      "w": 258.3,
+      "h": 777.3
+    },
+    {
+      "id": "p2",
+      "role": "method",
+      "title": "Approach",
+      "x": 314.3,
+      "y": 124.7,
+      "w": 281.8,
+      "h": 777.3
+    },
+    {
+      "id": "p3",
+      "role": "diagram",
+      "title": "Mechanism",
+      "x": 612.1,
+      "y": 124.7,
+      "w": 281.8,
+      "h": 777.3
+    },
+    {
+      "id": "p4",
+      "role": "results",
+      "title": "Key results",
+      "x": 909.9,
+      "y": 124.7,
+      "w": 375.7,
+      "h": 777.3
+    },
+    {
+      "id": "p5",
+      "role": "conclusion",
+      "title": "Conclusion",
+      "x": 1301.7,
+      "y": 124.7,
+      "w": 258.3,
+      "h": 777.3
+    }
+  ],
+  "elements": {
+    "p1": {
+      "role": "question",
+      "font_scale": 1.0,
+      "content_height": 136.0,
+      "available_height": 715.3
+    },
+    "p2": {
+      "role": "method",
+      "font_scale": 1.0,
+      "content_height": 218.5,
+      "available_height": 715.3
+    },
+    "p3": {
+      "role": "diagram",
+      "font_scale": 1.0,
+      "content_height": 310.2,
+      "available_height": 715.3
+    },
+    "p4": {
+      "role": "results",
+      "font_scale": 1.0,
+      "content_height": 274.1,
+      "available_height": 715.3
+    },
+    "p5": {
+      "role": "conclusion",
+      "font_scale": 1.0,
+      "content_height": 191.5,
+      "available_height": 715.3
+    }
+  },
+  "overflow": [],
+  "warnings": [],
+  "counts": {
+    "panels": 5,
+    "entities": 4,
+    "relations": 4,
+    "charts": 1,
+    "callouts": 3
+  },
+  "text_elements": 71,
+  "layers": 8,
+  "data_refs": 71
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "warnings": [],
+  "counts": {
+    "panels": 5,
+    "entities": 4,
+    "relations": 4,
+    "charts": 1,
+    "results": 3,
+    "sources": 6
+  }
+}

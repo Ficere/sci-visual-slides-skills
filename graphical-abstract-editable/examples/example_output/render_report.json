@@ -1,0 +1,27 @@
+{
+  "basename": "graphical_abstract",
+  "export": {
+    "svg": "/Users/dp/Coding/Arena/batch/harbor_sweep/graphical-abstract-7030fff2/work/selfcheck/out/graphical_abstract.svg",
+    "png": "/Users/dp/Coding/Arena/batch/harbor_sweep/graphical-abstract-7030fff2/work/selfcheck/out/graphical_abstract.png",
+    "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/graphical-abstract-7030fff2/work/selfcheck/out/graphical_abstract.pdf",
+    "png_route": "pillow",
+    "pdf_route": "pillow(raster_fallback)",
+    "warnings": [
+      "pdf is a raster fallback of the PNG; vector PDF needs cairosvg/rsvg/inkscape"
+    ],
+    "png_size": [
+      3200,
+      2000
+    ],
+    "svg_text_elements": 71,
+    "svg_layers": 8,
+    "svg_data_refs": 71,
+    "svg_bytes": 28276
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 1000,
+    "orientation": "landscape"
+  },
+  "overflow": []
+}
