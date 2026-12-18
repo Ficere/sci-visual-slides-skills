@@ -1,0 +1,92 @@
+{
+  "status": "FAIL",
+  "errors": [
+    "M8 slide t2: no speaker notes in the adapted slide"
+  ],
+  "warnings": [
+    "W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf"
+  ],
+  "checks": {
+    "deck": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/neg/deck_no_notes.pptx",
+    "slide_count": 7,
+    "plan_slides": 7,
+    "images": [
+      {
+        "slide": "t4",
+        "media": "ppt/media/image1.png",
+        "source_px": [
+          900,
+          520
+        ],
+        "aspect_src": 1.7308,
+        "aspect_placed": 1.7308,
+        "relative_error": 0.0,
+        "cropped": false
+      }
+    ],
+    "source_coverage": [
+      {
+        "source_slide": 1,
+        "target_slides": [
+          "t1"
+        ],
+        "paragraphs": 1,
+        "pictures": 0,
+        "notes": 96
+      },
+      {
+        "source_slide": 2,
+        "target_slides": [
+          "t2"
+        ],
+        "paragraphs": 3,
+        "pictures": 0,
+        "notes": 126
+      },
+      {
+        "source_slide": 3,
+        "target_slides": [
+          "t3"
+        ],
+        "paragraphs": 2,
+        "pictures": 0,
+        "notes": 121
+      },
+      {
+        "source_slide": 4,
+        "target_slides": [
+          "t4"
+        ],
+        "paragraphs": 3,
+        "pictures": 1,
+        "notes": 115
+      },
+      {
+        "source_slide": 5,
+        "target_slides": [
+          "t5"
+        ],
+        "paragraphs": 2,
+        "pictures": 0,
+        "notes": 109
+      },
+      {
+        "source_slide": 6,
+        "target_slides": [
+          "t6",
+          "t7"
+        ],
+        "paragraphs": 8,
+        "pictures": 0,
+        "notes": 129
+      }
+    ],
+    "render": {
+      "renderer": "pillow-schematic-preview",
+      "render_mode": "schematic_preview",
+      "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/out/adapted.pdf",
+      "pdf_pages": 7,
+      "pngs": 7
+    }
+  }
+}

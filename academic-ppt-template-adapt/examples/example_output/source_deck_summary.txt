@@ -1,0 +1,22 @@
+Source deck: /Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/source_deck.pptx  |  6 slides  |  10.0 x 7.5 in
+Theme fonts: {"major": "Calibri", "minor": "Calibri"}
+
+Slide 1 — layout='Title Slide' notes=96 chars
+  [ctrTitle] 'Title 1' sizes=[] text='Lactate and T-cell exclusion in pancreatic cancer'
+  [subTitle] 'Subtitle 2' sizes=[] text='Lab meeting draft — 2026'
+Slide 2 — layout='Title and Content' notes=126 chars
+  [title] 'Title 1' sizes=[] text='Background: T-cell exclusion in pancreatic cancer'
+  [text] 'Content Placeholder 2' sizes=[] text='Pancreatic tumours are immunologically cold with few cytotoxic T cells.\nMetabolic signals that drive exclusion remain poorly defined.\nLactate is abundant in the'
+Slide 3 — layout='Title and Content' notes=121 chars
+  [title] 'Title 1' sizes=[] text='Methods: spatial metabolomics workflow'
+  [text] 'Content Placeholder 2' sizes=[] text='MALDI mass spectrometry imaging at 50 um resolution.\nMultiplex immunofluorescence for CD8 and regulatory T cells in registered sections.'
+Slide 4 — layout='Title and Content' notes=115 chars
+  [title] 'Title 1' sizes=[] text='Results: lactate is higher in the tumour core'
+  [text] 'Content Placeholder 2' sizes=[] text='Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma.\nCD8+ T cells were 58% lower in high-lactate regions.\nMCT1 inhibition resto'
+  [pic] 'Picture 3' media=ppt/media/image1.png box=4.20x2.43in
+Slide 5 — layout='Title and Content' notes=109 chars
+  [title] 'Title 1' sizes=[] text='Conclusions'
+  [text] 'Content Placeholder 2' sizes=[] text='Lactate accumulation is associated with T-cell exclusion in pancreatic cancer.\nBlocking lactate transport can re-enable anti-tumour immunity in mice.'
+Slide 6 — layout='Title and Content' notes=129 chars
+  [title] 'Title 1' sizes=[] text='Detailed results: spatial and immune readouts'
+  [text] 'Content Placeholder 2' sizes=[] text='Primary tumours showed a lactate gradient from the core to the adjacent stroma in every patient analysed, and the gradient was stable across independent tissue '

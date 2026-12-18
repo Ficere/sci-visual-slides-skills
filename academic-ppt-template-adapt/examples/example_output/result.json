@@ -1,0 +1,365 @@
+{
+  "case_id": "SELF-MIG-01",
+  "status": "ok",
+  "summary": "Source deck (6 slides) migrated into the target template (13.33x7.5 in) as 7 editable slides with preserved content/notes/pictures, fitted fonts, page numbers and PDF/PNG previews.",
+  "artifacts": {
+    "deck": "adapted.pptx",
+    "pdf": "adapted.pdf",
+    "preview_png": "slide_01.png",
+    "mapping": "slide_mapping.json",
+    "migration_report": "migration_report.md",
+    "changes": "changes.md",
+    "result": "result.json"
+  },
+  "output_contract": {
+    "adapted_deck": "adapted.pptx",
+    "pdf_export": "adapted.pdf",
+    "preview_png": "slide_01.png",
+    "migration_report": "migration_report.md",
+    "slide_mapping": "slide_mapping.json",
+    "change_log": "changes.md",
+    "result": "result.json"
+  },
+  "checks": {
+    "migration_validation": {
+      "status": "PASS",
+      "errors": [],
+      "warnings": [
+        "W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf"
+      ],
+      "checks": {
+        "deck": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/out/adapted.pptx",
+        "slide_count": 7,
+        "plan_slides": 7,
+        "images": [
+          {
+            "slide": "t4",
+            "media": "ppt/media/image1.png",
+            "source_px": [
+              900,
+              520
+            ],
+            "aspect_src": 1.7308,
+            "aspect_placed": 1.7308,
+            "relative_error": 0.0,
+            "cropped": false
+          }
+        ],
+        "source_coverage": [
+          {
+            "source_slide": 1,
+            "target_slides": [
+              "t1"
+            ],
+            "paragraphs": 1,
+            "pictures": 0,
+            "notes": 96
+          },
+          {
+            "source_slide": 2,
+            "target_slides": [
+              "t2"
+            ],
+            "paragraphs": 3,
+            "pictures": 0,
+            "notes": 126
+          },
+          {
+            "source_slide": 3,
+            "target_slides": [
+              "t3"
+            ],
+            "paragraphs": 2,
+            "pictures": 0,
+            "notes": 121
+          },
+          {
+            "source_slide": 4,
+            "target_slides": [
+              "t4"
+            ],
+            "paragraphs": 3,
+            "pictures": 1,
+            "notes": 115
+          },
+          {
+            "source_slide": 5,
+            "target_slides": [
+              "t5"
+            ],
+            "paragraphs": 2,
+            "pictures": 0,
+            "notes": 109
+          },
+          {
+            "source_slide": 6,
+            "target_slides": [
+              "t6",
+              "t7"
+            ],
+            "paragraphs": 8,
+            "pictures": 0,
+            "notes": 129
+          }
+        ],
+        "render": {
+          "renderer": "pillow-schematic-preview",
+          "render_mode": "schematic_preview",
+          "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/out/adapted.pdf",
+          "pdf_pages": 7,
+          "pngs": 7
+        }
+      }
+    },
+    "render": {
+      "renderer": "pillow-schematic-preview",
+      "render_mode": "schematic_preview",
+      "pdf": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/out/adapted.pdf",
+      "pdf_pages": 7,
+      "pngs": 7
+    },
+    "build": {
+      "builder": "python-pptx",
+      "template": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/target_template.pptx",
+      "removed_template_slides": 0,
+      "slides": [
+        {
+          "index": 1,
+          "layout": "Title Slide",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "subtitle"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": true
+        },
+        {
+          "index": 2,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": true
+        },
+        {
+          "index": 3,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": true
+        },
+        {
+          "index": 4,
+          "layout": "Two Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": true
+        },
+        {
+          "index": 5,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": true
+        },
+        {
+          "index": 6,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 16.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": true
+        },
+        {
+          "index": 7,
+          "layout": "Title and Content",
+          "title_pt": 32.0,
+          "body_pt": 20.0,
+          "placeholders_filled": [
+            "title",
+            "body"
+          ],
+          "fallback_textbox": false,
+          "notes": true,
+          "page_number": true
+        }
+      ]
+    },
+    "files": {
+      "adapted.pdf": {
+        "bytes": 499632,
+        "sha256_16": "377b7a7eccb01160"
+      },
+      "adapted.pptx": {
+        "bytes": 55929,
+        "sha256_16": "90c9265571940dc7"
+      },
+      "changes.md": {
+        "bytes": 1986,
+        "sha256_16": "d5e8b42e12673c95"
+      },
+      "migration_report.md": {
+        "bytes": 3979,
+        "sha256_16": "1de5fc13d9eb5d3a"
+      },
+      "slide_01.png": {
+        "bytes": 13927,
+        "sha256_16": "294eb3c8324f7d98"
+      },
+      "slide_02.png": {
+        "bytes": 39759,
+        "sha256_16": "749be409fdcdf099"
+      },
+      "slide_03.png": {
+        "bytes": 37117,
+        "sha256_16": "73f007b52329b842"
+      },
+      "slide_04.png": {
+        "bytes": 47758,
+        "sha256_16": "a54bddd5801f0691"
+      },
+      "slide_05.png": {
+        "bytes": 26254,
+        "sha256_16": "738b8b8db474e7e3"
+      },
+      "slide_06.png": {
+        "bytes": 80263,
+        "sha256_16": "1055ae85ee937a71"
+      },
+      "slide_07.png": {
+        "bytes": 81955,
+        "sha256_16": "c7f737d0e74a182e"
+      },
+      "slide_mapping.json": {
+        "bytes": 6333,
+        "sha256_16": "f2536629a0962731"
+      }
+    }
+  },
+  "coverage": {
+    "source_slide_count": 6,
+    "target_slide_count": 7,
+    "source_slides": [
+      {
+        "source_slide": 1,
+        "title": "Lactate and T-cell exclusion in pancreatic cancer",
+        "target_slides": [
+          "t1"
+        ],
+        "bullets": 0,
+        "pictures": 0,
+        "notes_preserved": true,
+        "source_layout": "Title Slide",
+        "source_notes_chars": 96
+      },
+      {
+        "source_slide": 2,
+        "title": "Background: T-cell exclusion in pancreatic cancer",
+        "target_slides": [
+          "t2"
+        ],
+        "bullets": 3,
+        "pictures": 0,
+        "notes_preserved": true,
+        "source_layout": "Title and Content",
+        "source_notes_chars": 126
+      },
+      {
+        "source_slide": 3,
+        "title": "Methods: spatial metabolomics workflow",
+        "target_slides": [
+          "t3"
+        ],
+        "bullets": 2,
+        "pictures": 0,
+        "notes_preserved": true,
+        "source_layout": "Title and Content",
+        "source_notes_chars": 121
+      },
+      {
+        "source_slide": 4,
+        "title": "Results: lactate is higher in the tumour core",
+        "target_slides": [
+          "t4"
+        ],
+        "bullets": 3,
+        "pictures": 1,
+        "notes_preserved": true,
+        "source_layout": "Title and Content",
+        "source_notes_chars": 115
+      },
+      {
+        "source_slide": 5,
+        "title": "Conclusions",
+        "target_slides": [
+          "t5"
+        ],
+        "bullets": 2,
+        "pictures": 0,
+        "notes_preserved": true,
+        "source_layout": "Title and Content",
+        "source_notes_chars": 109
+      },
+      {
+        "source_slide": 6,
+        "title": "Detailed results: spatial and immune readouts",
+        "target_slides": [
+          "t6",
+          "t7"
+        ],
+        "bullets": 8,
+        "pictures": 0,
+        "notes_preserved": true,
+        "source_layout": "Title and Content",
+        "source_notes_chars": 129
+      }
+    ],
+    "layouts_used": [
+      "Title Slide",
+      "Title and Content",
+      "Two Content"
+    ]
+  },
+  "sources": [
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/source_deck.pptx",
+    "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/target_template.pptx"
+  ],
+  "uncertainty": [],
+  "limitations": [
+    "W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf",
+    "render is a schematic Pillow preview (not a real Office render); use the runtime office-renderer on the .pptx for the final PDF/PNG"
+  ],
+  "generated_at": "2026-12-18T21:17:33Z",
+  "generator": "academic-template-layout-adaptation skill v1"
+}

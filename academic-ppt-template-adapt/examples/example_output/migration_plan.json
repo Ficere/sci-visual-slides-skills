@@ -1,0 +1,286 @@
+{
+  "case_id": "SELF-MIG-01",
+  "template": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/target_template.pptx",
+  "source_deck": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/source_deck.pptx",
+  "min_pt": 14.0,
+  "title_pt": 32.0,
+  "body_pt": 20.0,
+  "max_slides": 12,
+  "page_numbers": true,
+  "footer_text": "Adapted deck | self-check",
+  "image_fit": "contain",
+  "slides": [
+    {
+      "id": "t1",
+      "source_slides": [
+        1
+      ],
+      "source_slide": 1,
+      "continuation": false,
+      "layout": "Title Slide",
+      "title": "Lactate and T-cell exclusion in pancreatic cancer",
+      "subtitle": "Lab meeting draft — 2026",
+      "bullets": [],
+      "pictures": [],
+      "notes": "Lab meeting draft. Start with the clinical problem and the question of why T cells are excluded.",
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 0,
+        "overflow": false
+      },
+      "image_fit": "contain"
+    },
+    {
+      "id": "t2",
+      "source_slides": [
+        2
+      ],
+      "source_slide": 2,
+      "continuation": false,
+      "layout": "Title and Content",
+      "title": "Background: T-cell exclusion in pancreatic cancer",
+      "subtitle": "",
+      "bullets": [
+        "Pancreatic tumours are immunologically cold with few cytotoxic T cells.",
+        "Metabolic signals that drive exclusion remain poorly defined.",
+        "Lactate is abundant in the tumour microenvironment."
+      ],
+      "pictures": [],
+      "notes": "Set up the gap: we know T cells are absent, but not which metabolic signal keeps them out. Transition to the spatial approach.",
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 4,
+        "overflow": false
+      },
+      "image_fit": "contain"
+    },
+    {
+      "id": "t3",
+      "source_slides": [
+        3
+      ],
+      "source_slide": 3,
+      "continuation": false,
+      "layout": "Title and Content",
+      "title": "Methods: spatial metabolomics workflow",
+      "subtitle": "",
+      "bullets": [
+        "MALDI mass spectrometry imaging at 50 um resolution.",
+        "Multiplex immunofluorescence for CD8 and regulatory T cells in registered sections."
+      ],
+      "pictures": [],
+      "notes": "Explain that spatial registration lets us compare metabolite gradients and immune composition in the same tissue section.",
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 3,
+        "overflow": false
+      },
+      "image_fit": "contain"
+    },
+    {
+      "id": "t4",
+      "source_slides": [
+        4
+      ],
+      "source_slide": 4,
+      "continuation": false,
+      "layout": "Two Content",
+      "title": "Results: lactate is higher in the tumour core",
+      "subtitle": "",
+      "bullets": [
+        "Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma.",
+        "CD8+ T cells were 58% lower in high-lactate regions.",
+        "MCT1 inhibition restored T-cell infiltration by 2.1-fold in mice."
+      ],
+      "pictures": [
+        {
+          "file": "src_s4_1.png",
+          "source_media": "ppt/media/image1.png",
+          "source_slide": 4,
+          "source_px": [
+            900,
+            520
+          ],
+          "source_aspect": 1.7308
+        }
+      ],
+      "notes": "Walk from the gradient to the immune composition and then to the intervention. Flag that the rescue is preclinical.",
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 7,
+        "overflow": false
+      },
+      "image_fit": "contain"
+    },
+    {
+      "id": "t5",
+      "source_slides": [
+        5
+      ],
+      "source_slide": 5,
+      "continuation": false,
+      "layout": "Title and Content",
+      "title": "Conclusions",
+      "subtitle": "",
+      "bullets": [
+        "Lactate accumulation is associated with T-cell exclusion in pancreatic cancer.",
+        "Blocking lactate transport can re-enable anti-tumour immunity in mice."
+      ],
+      "pictures": [],
+      "notes": "Close on the two-part take-home: spatial association in patients and causal rescue in mice. Invite questions.",
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 4,
+        "overflow": false
+      },
+      "image_fit": "contain"
+    },
+    {
+      "id": "t6",
+      "source_slides": [
+        6
+      ],
+      "source_slide": 6,
+      "continuation": false,
+      "layout": "Title and Content",
+      "title": "Detailed results: spatial and immune readouts",
+      "subtitle": "",
+      "bullets": [
+        "Primary tumours showed a lactate gradient from the core to the adjacent stroma in every patient analysed, and the gradient was stable across independent tissue sections from the same resection specimen.",
+        "CD8-positive T cells were excluded from high-lactate regions, whereas regulatory T cells were enriched in the same regions, suggesting that the metabolic niche shapes the immune composition rather than cell density alone.",
+        "MCT1 inhibition with AZD3965 restored T-cell infiltration in the mouse model and reduced tumour growth by 41% relative to vehicle, with no change in animal weight over the 14-day treatment window.",
+        "Spatial resolution of the metabolomics readout was 50 um, which limits single-cell attribution; multiplex imaging was therefore used to measure T-cell density in registered regions rather than in individual cells.",
+        "Calibration standards were run on every slide and lactate concentrations are reported as fold changes relative to adjacent stroma, not as absolute concentrations, to avoid batch effects between imaging runs."
+      ],
+      "pictures": [],
+      "notes": "Use this backup slide only if asked for the full set of spatial and immune readouts; summarise the eight points in two sentences.",
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 16.0,
+        "body_fits": true,
+        "body_lines": 15,
+        "overflow": false
+      },
+      "image_fit": "contain"
+    },
+    {
+      "id": "t7",
+      "source_slides": [
+        6
+      ],
+      "source_slide": 6,
+      "continuation": true,
+      "layout": "Title and Content",
+      "title": "Detailed results: spatial and immune readouts (cont.)",
+      "subtitle": "",
+      "bullets": [
+        "The mouse experiment used a single syngeneic model and a fixed dosing schedule, so dose-response relationships and generalisability to other pancreatic cancer models remain to be established in future work.",
+        "Potential confounding by hypoxia was assessed with a pimonidazole stain and the lactate gradient persisted in normoxic regions, arguing against hypoxia alone explaining the observed spatial pattern.",
+        "Together these data support a model in which tumour-cell lactate export suppresses T-cell infiltration and identify MCT1 as a candidate target for combination immunotherapy in pancreatic cancer."
+      ],
+      "pictures": [],
+      "notes": "Continued from slide 6: the remaining points complete the same claim. Walk through them at the same level of detail before moving on.",
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 12,
+        "overflow": false
+      },
+      "image_fit": "contain"
+    }
+  ],
+  "source_coverage": [
+    {
+      "source_slide": 1,
+      "title": "Lactate and T-cell exclusion in pancreatic cancer",
+      "target_slides": [
+        "t1"
+      ],
+      "bullets": 0,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title Slide",
+      "source_notes_chars": 96
+    },
+    {
+      "source_slide": 2,
+      "title": "Background: T-cell exclusion in pancreatic cancer",
+      "target_slides": [
+        "t2"
+      ],
+      "bullets": 3,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 126
+    },
+    {
+      "source_slide": 3,
+      "title": "Methods: spatial metabolomics workflow",
+      "target_slides": [
+        "t3"
+      ],
+      "bullets": 2,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 121
+    },
+    {
+      "source_slide": 4,
+      "title": "Results: lactate is higher in the tumour core",
+      "target_slides": [
+        "t4"
+      ],
+      "bullets": 3,
+      "pictures": 1,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 115
+    },
+    {
+      "source_slide": 5,
+      "title": "Conclusions",
+      "target_slides": [
+        "t5"
+      ],
+      "bullets": 2,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 109
+    },
+    {
+      "source_slide": 6,
+      "title": "Detailed results: spatial and immune readouts",
+      "target_slides": [
+        "t6",
+        "t7"
+      ],
+      "bullets": 8,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 129
+    }
+  ],
+  "limitations": []
+}

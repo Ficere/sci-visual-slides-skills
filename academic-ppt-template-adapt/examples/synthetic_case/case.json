@@ -1,0 +1,18 @@
+{
+  "case_id": "SELF-MIG-01",
+  "template": "target_template.pptx",
+  "source_deck": "source_deck.pptx",
+  "min_pt": 14,
+  "max_slides": 12,
+  "page_numbers": true,
+  "footer_text": "Adapted deck | self-check",
+  "output_contract": {
+    "adapted_deck": "editable PPTX rebuilt on the target template",
+    "pdf_export": "PDF render of the adapted deck",
+    "preview_png": "PNG preview of the first slide",
+    "migration_report": "migration report: mapping, fit decisions, checks",
+    "slide_mapping": "source-to-target slide mapping",
+    "change_log": "change log",
+    "result": "structured result with case_id and output_contract fields"
+  }
+}

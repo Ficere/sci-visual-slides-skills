@@ -1,0 +1,249 @@
+{
+  "case_id": "SELF-MIG-01",
+  "source_deck": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/source_deck.pptx",
+  "template": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/target_template.pptx",
+  "adapted_deck": "adapted.pptx",
+  "source_slide_count": 6,
+  "target_slide_count": 7,
+  "source_slides": [
+    {
+      "source_slide": 1,
+      "title": "Lactate and T-cell exclusion in pancreatic cancer",
+      "target_slides": [
+        "t1"
+      ],
+      "bullets": 0,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title Slide",
+      "source_notes_chars": 96
+    },
+    {
+      "source_slide": 2,
+      "title": "Background: T-cell exclusion in pancreatic cancer",
+      "target_slides": [
+        "t2"
+      ],
+      "bullets": 3,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 126
+    },
+    {
+      "source_slide": 3,
+      "title": "Methods: spatial metabolomics workflow",
+      "target_slides": [
+        "t3"
+      ],
+      "bullets": 2,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 121
+    },
+    {
+      "source_slide": 4,
+      "title": "Results: lactate is higher in the tumour core",
+      "target_slides": [
+        "t4"
+      ],
+      "bullets": 3,
+      "pictures": 1,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 115
+    },
+    {
+      "source_slide": 5,
+      "title": "Conclusions",
+      "target_slides": [
+        "t5"
+      ],
+      "bullets": 2,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 109
+    },
+    {
+      "source_slide": 6,
+      "title": "Detailed results: spatial and immune readouts",
+      "target_slides": [
+        "t6",
+        "t7"
+      ],
+      "bullets": 8,
+      "pictures": 0,
+      "notes_preserved": true,
+      "source_layout": "Title and Content",
+      "source_notes_chars": 129
+    }
+  ],
+  "target_slides": [
+    {
+      "id": "t1",
+      "source_slides": [
+        1
+      ],
+      "layout": "Title Slide",
+      "title": "Lactate and T-cell exclusion in pancreatic cancer",
+      "continuation": false,
+      "bullets": 0,
+      "pictures": [],
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 0,
+        "overflow": false
+      },
+      "notes_chars": 96
+    },
+    {
+      "id": "t2",
+      "source_slides": [
+        2
+      ],
+      "layout": "Title and Content",
+      "title": "Background: T-cell exclusion in pancreatic cancer",
+      "continuation": false,
+      "bullets": 3,
+      "pictures": [],
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 4,
+        "overflow": false
+      },
+      "notes_chars": 126
+    },
+    {
+      "id": "t3",
+      "source_slides": [
+        3
+      ],
+      "layout": "Title and Content",
+      "title": "Methods: spatial metabolomics workflow",
+      "continuation": false,
+      "bullets": 2,
+      "pictures": [],
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 3,
+        "overflow": false
+      },
+      "notes_chars": 121
+    },
+    {
+      "id": "t4",
+      "source_slides": [
+        4
+      ],
+      "layout": "Two Content",
+      "title": "Results: lactate is higher in the tumour core",
+      "continuation": false,
+      "bullets": 3,
+      "pictures": [
+        "src_s4_1.png"
+      ],
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 7,
+        "overflow": false
+      },
+      "notes_chars": 115
+    },
+    {
+      "id": "t5",
+      "source_slides": [
+        5
+      ],
+      "layout": "Title and Content",
+      "title": "Conclusions",
+      "continuation": false,
+      "bullets": 2,
+      "pictures": [],
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 4,
+        "overflow": false
+      },
+      "notes_chars": 109
+    },
+    {
+      "id": "t6",
+      "source_slides": [
+        6
+      ],
+      "layout": "Title and Content",
+      "title": "Detailed results: spatial and immune readouts",
+      "continuation": false,
+      "bullets": 5,
+      "pictures": [],
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 16.0,
+        "body_fits": true,
+        "body_lines": 15,
+        "overflow": false
+      },
+      "notes_chars": 129
+    },
+    {
+      "id": "t7",
+      "source_slides": [
+        6
+      ],
+      "layout": "Title and Content",
+      "title": "Detailed results: spatial and immune readouts (cont.)",
+      "continuation": true,
+      "bullets": 3,
+      "pictures": [],
+      "fit": {
+        "title_pt": 32.0,
+        "title_fits": true,
+        "body_pt": 20.0,
+        "body_fits": true,
+        "body_lines": 12,
+        "overflow": false
+      },
+      "notes_chars": 133
+    }
+  ],
+  "preserved": [
+    "slide text (title + body paragraphs + table text)",
+    "speaker notes",
+    "pictures (aspect-preserving fit)",
+    "source slide order and grouping"
+  ],
+  "adapted": [
+    "master / layout / theme (target template)",
+    "placeholder geometry and font-size ladder",
+    "title/body font sizes (fit to target placeholders)",
+    "slide size (target template)",
+    "footer / page numbers (target template or explicit textboxes)"
+  ],
+  "not_preserved": [
+    "source template styling (replaced by the target template by design)",
+    "source slide-level animations/transitions (not extracted)",
+    "charts / SmartArt / embedded objects beyond their text (see limitations)"
+  ],
+  "limitations": [
+    "W PDF/PNG are a schematic Pillow preview, not a real Office render; call the runtime office-renderer on the .pptx and rerun render_preview.py --pdf",
+    "render is a schematic Pillow preview (not a real Office render); use the runtime office-renderer on the .pptx for the final PDF/PNG"
+  ]
+}

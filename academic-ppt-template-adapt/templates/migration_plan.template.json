@@ -1,0 +1,37 @@
+{
+  "case_id": "<from case.json>",
+  "template": "<target template .pptx>",
+  "source_deck": "<source deck .pptx>",
+  "min_pt": 14,
+  "title_pt": 32,
+  "body_pt": 20,
+  "max_slides": 12,
+  "page_numbers": true,
+  "footer_text": "<footer text or empty>",
+  "image_fit": "contain",
+  "slides": [
+    {
+      "id": "t1",
+      "source_slides": [1],
+      "source_slide": 1,
+      "continuation": false,
+      "layout": "Title Slide",
+      "title": "<source slide title>",
+      "subtitle": "<source subtitle>",
+      "bullets": [],
+      "pictures": [
+        {"file": "src_s4_1.png", "source_media": "ppt/media/image1.png", "source_slide": 4,
+         "source_px": [900, 520], "source_aspect": 1.7308}
+      ],
+      "notes": "<source speaker notes>",
+      "fit": {"title_pt": 32.0, "title_fits": true, "body_pt": 20.0, "body_fits": true,
+              "body_lines": 0, "overflow": false},
+      "image_fit": "contain"
+    }
+  ],
+  "source_coverage": [
+    {"source_slide": 1, "title": "<source title>", "target_slides": ["t1"], "bullets": 0,
+     "pictures": 0, "notes_preserved": true, "source_layout": "Title Slide"}
+  ],
+  "limitations": []
+}

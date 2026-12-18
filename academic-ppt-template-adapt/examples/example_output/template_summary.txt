@@ -1,0 +1,76 @@
+Slide size: 13.33 x 7.5 in (12191695 x 6858000 EMU)
+Slides in file: 0
+
+Master 1: ppt/slideMasters/slideMaster1.xml
+  Theme fonts: major='Georgia' minor='Arial'
+  Theme colors: {"dk1": "windowText", "lt1": "window", "dk2": "1F497D", "lt2": "EEECE1", "accent1": "4F81BD", "accent2": "C0504D", "accent3": "9BBB59", "accent4": "8064A2", "accent5": "4BACC6", "accent6": "F79646", "hlink": "0000FF", "folHlink": "800080"}
+  Font-size ladder: {"title": 44.0, "body": 32.0, "other": 18.0}
+  Layout: 'Title Slide' (type='title')
+    - ph ctrTitle[0] 'Title 1': x=0.75in y=2.33in w=8.50in h=1.61in
+    - ph subTitle[1] 'Subtitle 2': x=1.50in y=4.25in w=7.00in h=1.92in
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Title and Content' (type='obj')
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph body[1] 'Content Placeholder 2': x=0.50in y=1.75in w=9.00in h=4.95in
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Section Header' (type='secHead')
+    - ph title[0] 'Title 1': x=0.79in y=4.82in w=8.50in h=1.49in
+    - ph body[1] 'Text Placeholder 2': x=0.79in y=3.18in w=8.50in h=1.64in
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Two Content' (type='twoObj')
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph body[1] 'Content Placeholder 2': x=0.50in y=1.75in w=4.42in h=4.95in
+    - ph body[2] 'Content Placeholder 3': x=5.08in y=1.75in w=4.42in h=4.95in
+    - ph dt[10] 'Date Placeholder 4': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 5': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 6': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Comparison' (type='twoTxTwoObj')
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph body[1] 'Text Placeholder 2': x=0.50in y=1.68in w=4.42in h=0.70in
+    - ph body[2] 'Content Placeholder 3': x=0.50in y=2.38in w=4.42in h=4.32in
+    - ph body[3] 'Text Placeholder 4': x=5.08in y=1.68in w=4.42in h=0.70in
+    - ph body[4] 'Content Placeholder 5': x=5.08in y=2.38in w=4.42in h=4.32in
+    - ph dt[10] 'Date Placeholder 6': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 7': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 8': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Title Only' (type='titleOnly')
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph dt[10] 'Date Placeholder 2': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 3': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 4': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Blank' (type='blank')
+    - ph dt[10] 'Date Placeholder 1': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 2': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 3': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Content with Caption' (type='objTx')
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=3.29in h=1.27in
+    - ph body[1] 'Content Placeholder 2': x=3.91in y=0.30in w=5.59in h=6.40in
+    - ph body[2] 'Text Placeholder 3': x=0.50in y=1.57in w=3.29in h=5.13in
+    - ph dt[10] 'Date Placeholder 4': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 5': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 6': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Picture with Caption' (type='picTx')
+    - ph title[0] 'Title 1': x=1.96in y=5.25in w=6.00in h=0.62in
+    - ph pic[1] 'Picture Placeholder 2': x=1.96in y=0.67in w=6.00in h=4.50in
+    - ph body[2] 'Text Placeholder 3': x=1.96in y=5.87in w=6.00in h=0.88in
+    - ph dt[10] 'Date Placeholder 4': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 5': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 6': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Title and Vertical Text' (type='vertTx')
+    - ph title[0] 'Title 1': x=0.50in y=0.30in w=9.00in h=1.25in
+    - ph body[1] 'Vertical Text Placeholder 2': x=0.50in y=1.75in w=9.00in h=4.95in
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in
+  Layout: 'Vertical Title and Text' (type='vertTitleAndTx')
+    - ph title[0] 'Vertical Title 1': x=7.25in y=0.30in w=2.25in h=6.40in
+    - ph body[1] 'Vertical Text Placeholder 2': x=0.50in y=0.30in w=6.58in h=6.40in
+    - ph dt[10] 'Date Placeholder 3': x=0.50in y=6.95in w=2.33in h=0.40in
+    - ph ftr[11] 'Footer Placeholder 4': x=3.42in y=6.95in w=3.17in h=0.40in
+    - ph sldNum[12] 'Slide Number Placeholder 5': x=7.17in y=6.95in w=2.33in h=0.40in

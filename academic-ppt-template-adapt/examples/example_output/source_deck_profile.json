@@ -1,0 +1,1023 @@
+{
+  "file": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/source_deck.pptx",
+  "size": {
+    "cx": 9144000,
+    "cy": 6858000,
+    "width_in": 10.0,
+    "height_in": 7.5
+  },
+  "masters": [
+    {
+      "part": "ppt/slideMasters/slideMaster1.xml",
+      "placeholders": [
+        {
+          "name": "Title Placeholder 1",
+          "type": "title",
+          "idx": "0",
+          "x": 457200,
+          "y": 274638,
+          "w": 8229600,
+          "h": 1143000,
+          "empty": false
+        },
+        {
+          "name": "Text Placeholder 2",
+          "type": "body",
+          "idx": "1",
+          "x": 457200,
+          "y": 1600200,
+          "w": 8229600,
+          "h": 4525963,
+          "empty": false
+        },
+        {
+          "name": "Date Placeholder 3",
+          "type": "dt",
+          "idx": "2",
+          "x": 457200,
+          "y": 6356350,
+          "w": 2133600,
+          "h": 365125,
+          "empty": false
+        },
+        {
+          "name": "Footer Placeholder 4",
+          "type": "ftr",
+          "idx": "3",
+          "x": 3124200,
+          "y": 6356350,
+          "w": 2895600,
+          "h": 365125,
+          "empty": true
+        },
+        {
+          "name": "Slide Number Placeholder 5",
+          "type": "sldNum",
+          "idx": "4",
+          "x": 6553200,
+          "y": 6356350,
+          "w": 2133600,
+          "h": 365125,
+          "empty": false
+        }
+      ],
+      "layouts": [
+        {
+          "part": "ppt/slideLayouts/slideLayout1.xml",
+          "name": "Title Slide",
+          "type": "title",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "ctrTitle",
+              "idx": "0",
+              "x": 685800,
+              "y": 2130425,
+              "w": 7772400,
+              "h": 1470025,
+              "empty": false
+            },
+            {
+              "name": "Subtitle 2",
+              "type": "subTitle",
+              "idx": "1",
+              "x": 1371600,
+              "y": 3886200,
+              "w": 6400800,
+              "h": 1752600,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout2.xml",
+          "name": "Title and Content",
+          "type": "obj",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 457200,
+              "y": 274638,
+              "w": 8229600,
+              "h": 1143000,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 1600200,
+              "w": 8229600,
+              "h": 4525963,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout3.xml",
+          "name": "Section Header",
+          "type": "secHead",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 722313,
+              "y": 4406900,
+              "w": 7772400,
+              "h": 1362075,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 722313,
+              "y": 2906713,
+              "w": 7772400,
+              "h": 1500187,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout4.xml",
+          "name": "Two Content",
+          "type": "twoObj",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 457200,
+              "y": 274638,
+              "w": 8229600,
+              "h": 1143000,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 1600200,
+              "w": 4038600,
+              "h": 4525963,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 4648200,
+              "y": 1600200,
+              "w": 4038600,
+              "h": 4525963,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 4",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 5",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 6",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout5.xml",
+          "name": "Comparison",
+          "type": "twoTxTwoObj",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 457200,
+              "y": 274638,
+              "w": 8229600,
+              "h": 1143000,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 1535113,
+              "w": 4040188,
+              "h": 639762,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 457200,
+              "y": 2174875,
+              "w": 4040188,
+              "h": 3951288,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 4",
+              "type": "body",
+              "idx": "3",
+              "x": 4645025,
+              "y": 1535113,
+              "w": 4041775,
+              "h": 639762,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 5",
+              "type": "body",
+              "idx": "4",
+              "x": 4645025,
+              "y": 2174875,
+              "w": 4041775,
+              "h": 3951288,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 6",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 7",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 8",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout6.xml",
+          "name": "Title Only",
+          "type": "titleOnly",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 457200,
+              "y": 274638,
+              "w": 8229600,
+              "h": 1143000,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 2",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 3",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 4",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout7.xml",
+          "name": "Blank",
+          "type": "blank",
+          "placeholders": [
+            {
+              "name": "Date Placeholder 1",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 2",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 3",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout8.xml",
+          "name": "Content with Caption",
+          "type": "objTx",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 457200,
+              "y": 273050,
+              "w": 3008313,
+              "h": 1162050,
+              "empty": false
+            },
+            {
+              "name": "Content Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 3575050,
+              "y": 273050,
+              "w": 5111750,
+              "h": 5853113,
+              "empty": false
+            },
+            {
+              "name": "Text Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 457200,
+              "y": 1435100,
+              "w": 3008313,
+              "h": 4691063,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 4",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 5",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 6",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout9.xml",
+          "name": "Picture with Caption",
+          "type": "picTx",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 1792288,
+              "y": 4800600,
+              "w": 5486400,
+              "h": 566738,
+              "empty": false
+            },
+            {
+              "name": "Picture Placeholder 2",
+              "type": "pic",
+              "idx": "1",
+              "x": 1792288,
+              "y": 612775,
+              "w": 5486400,
+              "h": 4114800,
+              "empty": true
+            },
+            {
+              "name": "Text Placeholder 3",
+              "type": "body",
+              "idx": "2",
+              "x": 1792288,
+              "y": 5367338,
+              "w": 5486400,
+              "h": 804862,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 4",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 5",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 6",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout10.xml",
+          "name": "Title and Vertical Text",
+          "type": "vertTx",
+          "placeholders": [
+            {
+              "name": "Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 457200,
+              "y": 274638,
+              "w": 8229600,
+              "h": 1143000,
+              "empty": false
+            },
+            {
+              "name": "Vertical Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 1600200,
+              "w": 8229600,
+              "h": 4525963,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        },
+        {
+          "part": "ppt/slideLayouts/slideLayout11.xml",
+          "name": "Vertical Title and Text",
+          "type": "vertTitleAndTx",
+          "placeholders": [
+            {
+              "name": "Vertical Title 1",
+              "type": "title",
+              "idx": "0",
+              "x": 6629400,
+              "y": 274638,
+              "w": 2057400,
+              "h": 5851525,
+              "empty": false
+            },
+            {
+              "name": "Vertical Text Placeholder 2",
+              "type": "body",
+              "idx": "1",
+              "x": 457200,
+              "y": 274638,
+              "w": 6019800,
+              "h": 5851525,
+              "empty": false
+            },
+            {
+              "name": "Date Placeholder 3",
+              "type": "dt",
+              "idx": "10",
+              "x": 457200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            },
+            {
+              "name": "Footer Placeholder 4",
+              "type": "ftr",
+              "idx": "11",
+              "x": 3124200,
+              "y": 6356350,
+              "w": 2895600,
+              "h": 365125,
+              "empty": true
+            },
+            {
+              "name": "Slide Number Placeholder 5",
+              "type": "sldNum",
+              "idx": "12",
+              "x": 6553200,
+              "y": 6356350,
+              "w": 2133600,
+              "h": 365125,
+              "empty": false
+            }
+          ]
+        }
+      ],
+      "font_sizes": {
+        "title": 44.0,
+        "body": 32.0,
+        "other": 18.0
+      },
+      "theme": {
+        "fonts": {
+          "major": "Calibri",
+          "minor": "Calibri"
+        },
+        "colors": {
+          "dk1": "windowText",
+          "lt1": "window",
+          "dk2": "1F497D",
+          "lt2": "EEECE1",
+          "accent1": "4F81BD",
+          "accent2": "C0504D",
+          "accent3": "9BBB59",
+          "accent4": "8064A2",
+          "accent5": "4BACC6",
+          "accent6": "F79646",
+          "hlink": "0000FF",
+          "folHlink": "800080"
+        },
+        "part": "ppt/theme/theme1.xml"
+      }
+    }
+  ],
+  "slides": [
+    {
+      "part": "ppt/slides/slide1.xml",
+      "layout_part": "ppt/slideLayouts/slideLayout1.xml",
+      "notes": "Lab meeting draft. Start with the clinical problem and the question of why T cells are excluded.",
+      "shapes": [
+        {
+          "kind": "sp",
+          "name": "Title 1",
+          "ph_type": "ctrTitle",
+          "ph_idx": "",
+          "text": "Lactate and T-cell exclusion in pancreatic cancer",
+          "paragraphs": [
+            "Lactate and T-cell exclusion in pancreatic cancer"
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        },
+        {
+          "kind": "sp",
+          "name": "Subtitle 2",
+          "ph_type": "subTitle",
+          "ph_idx": "1",
+          "text": "Lab meeting draft — 2026",
+          "paragraphs": [
+            "Lab meeting draft — 2026"
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        }
+      ],
+      "layout_name": "Title Slide"
+    },
+    {
+      "part": "ppt/slides/slide2.xml",
+      "layout_part": "ppt/slideLayouts/slideLayout2.xml",
+      "notes": "Set up the gap: we know T cells are absent, but not which metabolic signal keeps them out. Transition to the spatial approach.",
+      "shapes": [
+        {
+          "kind": "sp",
+          "name": "Title 1",
+          "ph_type": "title",
+          "ph_idx": "",
+          "text": "Background: T-cell exclusion in pancreatic cancer",
+          "paragraphs": [
+            "Background: T-cell exclusion in pancreatic cancer"
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        },
+        {
+          "kind": "sp",
+          "name": "Content Placeholder 2",
+          "ph_type": null,
+          "ph_idx": "1",
+          "text": "Pancreatic tumours are immunologically cold with few cytotoxic T cells.\nMetabolic signals that drive exclusion remain poorly defined.\nLactate is abundant in the tumour microenvironment.",
+          "paragraphs": [
+            "Pancreatic tumours are immunologically cold with few cytotoxic T cells.",
+            "Metabolic signals that drive exclusion remain poorly defined.",
+            "Lactate is abundant in the tumour microenvironment."
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        }
+      ],
+      "layout_name": "Title and Content"
+    },
+    {
+      "part": "ppt/slides/slide3.xml",
+      "layout_part": "ppt/slideLayouts/slideLayout2.xml",
+      "notes": "Explain that spatial registration lets us compare metabolite gradients and immune composition in the same tissue section.",
+      "shapes": [
+        {
+          "kind": "sp",
+          "name": "Title 1",
+          "ph_type": "title",
+          "ph_idx": "",
+          "text": "Methods: spatial metabolomics workflow",
+          "paragraphs": [
+            "Methods: spatial metabolomics workflow"
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        },
+        {
+          "kind": "sp",
+          "name": "Content Placeholder 2",
+          "ph_type": null,
+          "ph_idx": "1",
+          "text": "MALDI mass spectrometry imaging at 50 um resolution.\nMultiplex immunofluorescence for CD8 and regulatory T cells in registered sections.",
+          "paragraphs": [
+            "MALDI mass spectrometry imaging at 50 um resolution.",
+            "Multiplex immunofluorescence for CD8 and regulatory T cells in registered sections."
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        }
+      ],
+      "layout_name": "Title and Content"
+    },
+    {
+      "part": "ppt/slides/slide4.xml",
+      "layout_part": "ppt/slideLayouts/slideLayout2.xml",
+      "notes": "Walk from the gradient to the immune composition and then to the intervention. Flag that the rescue is preclinical.",
+      "shapes": [
+        {
+          "kind": "sp",
+          "name": "Title 1",
+          "ph_type": "title",
+          "ph_idx": "",
+          "text": "Results: lactate is higher in the tumour core",
+          "paragraphs": [
+            "Results: lactate is higher in the tumour core"
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        },
+        {
+          "kind": "sp",
+          "name": "Content Placeholder 2",
+          "ph_type": null,
+          "ph_idx": "1",
+          "text": "Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma.\nCD8+ T cells were 58% lower in high-lactate regions.\nMCT1 inhibition restored T-cell infiltration by 2.1-fold in mice.",
+          "paragraphs": [
+            "Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma.",
+            "CD8+ T cells were 58% lower in high-lactate regions.",
+            "MCT1 inhibition restored T-cell infiltration by 2.1-fold in mice."
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        },
+        {
+          "kind": "pic",
+          "name": "Picture 3",
+          "media": "ppt/media/image1.png",
+          "x": 4846320,
+          "y": 2743200,
+          "w": 3840480,
+          "h": 2218944,
+          "crop": null
+        }
+      ],
+      "layout_name": "Title and Content"
+    },
+    {
+      "part": "ppt/slides/slide5.xml",
+      "layout_part": "ppt/slideLayouts/slideLayout2.xml",
+      "notes": "Close on the two-part take-home: spatial association in patients and causal rescue in mice. Invite questions.",
+      "shapes": [
+        {
+          "kind": "sp",
+          "name": "Title 1",
+          "ph_type": "title",
+          "ph_idx": "",
+          "text": "Conclusions",
+          "paragraphs": [
+            "Conclusions"
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        },
+        {
+          "kind": "sp",
+          "name": "Content Placeholder 2",
+          "ph_type": null,
+          "ph_idx": "1",
+          "text": "Lactate accumulation is associated with T-cell exclusion in pancreatic cancer.\nBlocking lactate transport can re-enable anti-tumour immunity in mice.",
+          "paragraphs": [
+            "Lactate accumulation is associated with T-cell exclusion in pancreatic cancer.",
+            "Blocking lactate transport can re-enable anti-tumour immunity in mice."
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        }
+      ],
+      "layout_name": "Title and Content"
+    },
+    {
+      "part": "ppt/slides/slide6.xml",
+      "layout_part": "ppt/slideLayouts/slideLayout2.xml",
+      "notes": "Use this backup slide only if asked for the full set of spatial and immune readouts; summarise the eight points in two sentences.",
+      "shapes": [
+        {
+          "kind": "sp",
+          "name": "Title 1",
+          "ph_type": "title",
+          "ph_idx": "",
+          "text": "Detailed results: spatial and immune readouts",
+          "paragraphs": [
+            "Detailed results: spatial and immune readouts"
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        },
+        {
+          "kind": "sp",
+          "name": "Content Placeholder 2",
+          "ph_type": null,
+          "ph_idx": "1",
+          "text": "Primary tumours showed a lactate gradient from the core to the adjacent stroma in every patient analysed, and the gradient was stable across independent tissue sections from the same resection specimen.\nCD8-positive T cells were excluded from high-lactate regions, whereas regulatory T cells were enriched in the same regions, suggesting that the metabolic niche shapes the immune composition rather than cell density alone.\nMCT1 inhibition with AZD3965 restored T-cell infiltration in the mouse model and reduced tumour growth by 41% relative to vehicle, with no change in animal weight over the 14-day treatment window.\nSpatial resolution of the metabolomics readout was 50 um, which limits single-cell attribution; multiplex imaging was therefore used to measure T-cell density in registered regions rather than in individual cells.\nCalibration standards were run on every slide and lactate concentrations are reported as fold changes relative to adjacent stroma, not as absolute concentrations, to avoid batch effects between imaging runs.\nThe mouse experiment used a single syngeneic model and a fixed dosing schedule, so dose-response relationships and generalisability to other pancreatic cancer models remain to be established in future work.\nPotential confounding by hypoxia was assessed with a pimonidazole stain and the lactate gradient persisted in normoxic regions, arguing against hypoxia alone explaining the observed spatial pattern.\nTogether these data support a model in which tumour-cell lactate export suppresses T-cell infiltration and identify MCT1 as a candidate target for combination immunotherapy in pancreatic cancer.",
+          "paragraphs": [
+            "Primary tumours showed a lactate gradient from the core to the adjacent stroma in every patient analysed, and the gradient was stable across independent tissue sections from the same resection specimen.",
+            "CD8-positive T cells were excluded from high-lactate regions, whereas regulatory T cells were enriched in the same regions, suggesting that the metabolic niche shapes the immune composition rather than cell density alone.",
+            "MCT1 inhibition with AZD3965 restored T-cell infiltration in the mouse model and reduced tumour growth by 41% relative to vehicle, with no change in animal weight over the 14-day treatment window.",
+            "Spatial resolution of the metabolomics readout was 50 um, which limits single-cell attribution; multiplex imaging was therefore used to measure T-cell density in registered regions rather than in individual cells.",
+            "Calibration standards were run on every slide and lactate concentrations are reported as fold changes relative to adjacent stroma, not as absolute concentrations, to avoid batch effects between imaging runs.",
+            "The mouse experiment used a single syngeneic model and a fixed dosing schedule, so dose-response relationships and generalisability to other pancreatic cancer models remain to be established in future work.",
+            "Potential confounding by hypoxia was assessed with a pimonidazole stain and the lactate gradient persisted in normoxic regions, arguing against hypoxia alone explaining the observed spatial pattern.",
+            "Together these data support a model in which tumour-cell lactate export suppresses T-cell infiltration and identify MCT1 as a candidate target for combination immunotherapy in pancreatic cancer."
+          ],
+          "font_sizes": [],
+          "x": null,
+          "y": null,
+          "w": null,
+          "h": null
+        }
+      ],
+      "layout_name": "Title and Content"
+    }
+  ],
+  "slide_count": 6,
+  "layout_names": {
+    "ppt/slideLayouts/slideLayout1.xml": "Title Slide",
+    "ppt/slideLayouts/slideLayout2.xml": "Title and Content",
+    "ppt/slideLayouts/slideLayout3.xml": "Section Header",
+    "ppt/slideLayouts/slideLayout4.xml": "Two Content",
+    "ppt/slideLayouts/slideLayout5.xml": "Comparison",
+    "ppt/slideLayouts/slideLayout6.xml": "Title Only",
+    "ppt/slideLayouts/slideLayout7.xml": "Blank",
+    "ppt/slideLayouts/slideLayout8.xml": "Content with Caption",
+    "ppt/slideLayouts/slideLayout9.xml": "Picture with Caption",
+    "ppt/slideLayouts/slideLayout10.xml": "Title and Vertical Text",
+    "ppt/slideLayouts/slideLayout11.xml": "Vertical Title and Text"
+  },
+  "theme_parts": [
+    "ppt/theme/theme1.xml"
+  ],
+  "notes_slides": 6,
+  "path": "/Users/dp/Coding/Arena/batch/harbor_sweep/ppt-710fbc72/work/selfcheck/case/source_deck.pptx"
+}
