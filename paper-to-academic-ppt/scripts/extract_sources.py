@@ -73,13 +73,26 @@ def split_blocks(text: str) -> list[str]:
     return blocks
 
 
+def _tag_pages(pages: list[str]) -> str:
+    parts = []
+    for idx, pg in enumerate(pages, start=1):
+        t = (pg or "").strip()
+        if t:
+            parts.append(f"[page:{idx}]\n{t}")
+    return "\n\n".join(parts)
+
+
 def pdf_text(p: Path) -> tuple[str | None, str]:
     if shutil.which("pdftotext"):
         try:
             r = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True,
                                timeout=180)
             if r.returncode == 0 and r.stdout.strip():
-                return r.stdout.decode("utf-8", "replace"), "pdftotext"
+                raw = r.stdout.decode("utf-8", "replace")
+                pages = raw.split("\x0c")
+                if len(pages) > 1:
+                    return _tag_pages(pages), "pdftotext"
+                return raw, "pdftotext"
         except Exception:
             pass
     for mod, route in (("fitz", "PyMuPDF"), ("pdfplumber", "pdfplumber"), ("pypdf", "pypdf")):
@@ -87,20 +100,109 @@ def pdf_text(p: Path) -> tuple[str | None, str]:
             if mod == "fitz":
                 import fitz  # type: ignore
                 doc = fitz.open(str(p))
-                txt = "\n\n".join(page.get_text() for page in doc)
+                txt = _tag_pages([page.get_text() for page in doc])
             elif mod == "pdfplumber":
                 import pdfplumber  # type: ignore
                 with pdfplumber.open(str(p)) as pdf:
-                    txt = "\n\n".join((pg.extract_text() or "") for pg in pdf.pages)
+                    txt = _tag_pages([(pg.extract_text() or "") for pg in pdf.pages])
             else:
                 from pypdf import PdfReader  # type: ignore
                 rd = PdfReader(str(p))
-                txt = "\n\n".join((pg.extract_text() or "") for pg in rd.pages)
+                txt = _tag_pages([(pg.extract_text() or "") for pg in rd.pages])
             if txt.strip():
                 return txt, route
         except Exception:
             continue
     return None, "unavailable"
+
+
+def pdf_extract_figures(p: Path, fig_dir: Path, max_figs: int = 24) -> list[dict]:
+    """Extract embedded figures from a PDF into fig_dir (filtered for real figures)."""
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    stem = re.sub(r"[^A-Za-z0-9_-]+", "_", p.stem)[:32]
+    extracted: list[dict] = []
+    seen_hashes: set[str] = set()
+    try:
+        import fitz  # type: ignore
+        doc = fitz.open(str(p))
+        for pno, page in enumerate(doc, start=1):
+            for img_idx, info in enumerate(page.get_images(full=True), start=1):
+                if len(extracted) >= max_figs:
+                    break
+                xref = info[0]
+                base = doc.extract_image(xref)
+                data = base.get("image")
+                w, h = int(base.get("width", 0)), int(base.get("height", 0))
+                if not data or w < 120 or h < 120:
+                    continue
+                ar = w / max(1, h)
+                if ar > 8.0 or ar < 0.12:
+                    continue
+                digest = hashlib.sha256(data).hexdigest()[:16]
+                if digest in seen_hashes:
+                    continue
+                seen_hashes.add(digest)
+                ext = base.get("ext", "png").lower()
+                if ext not in ("png", "jpg", "jpeg"):
+                    ext = "png"
+                out_name = f"pdf_{stem}_p{pno:02d}_fig{img_idx:02d}.{ext}"
+                (fig_dir / out_name).write_bytes(data)
+                extracted.append({
+                    "file": f"extracted_figures/{out_name}",
+                    "source_pdf": p.name,
+                    "page": pno,
+                    "width": w,
+                    "height": h,
+                    "aspect": round(ar, 3),
+                    "route": "PyMuPDF",
+                })
+        if extracted:
+            return extracted
+    except Exception:
+        pass
+    if shutil.which("pdfimages"):
+        try:
+            prefix = fig_dir / f"pdf_{stem}_img"
+            subprocess.run(["pdfimages", "-png", "-p", str(p), str(prefix)],
+                           capture_output=True, timeout=120)
+            for fp in sorted(fig_dir.glob(f"pdf_{stem}_img*.png")):
+                if len(extracted) >= max_figs:
+                    break
+                data = fp.read_bytes()
+                digest = hashlib.sha256(data).hexdigest()[:16]
+                if digest in seen_hashes:
+                    fp.unlink(missing_ok=True)
+                    continue
+                w, h = 0, 0
+                try:
+                    from PIL import Image
+                    with Image.open(fp) as im:
+                        w, h = im.size
+                except Exception:
+                    if data[:8] == b"\x89PNG\r\n\x1a\n":
+                        import struct
+                        w, h = struct.unpack(">II", data[16:24])
+                ar = w / max(1, h) if h else 0
+                if w < 120 or h < 120 or ar > 8.0 or ar < 0.12:
+                    fp.unlink(missing_ok=True)
+                    continue
+                seen_hashes.add(digest)
+                m = re.search(r"-(\d+)-\d+\.png$", fp.name)
+                pno = int(m.group(1)) if m else None
+                extracted.append({
+                    "file": f"extracted_figures/{fp.name}",
+                    "source_pdf": p.name,
+                    "page": pno,
+                    "width": w,
+                    "height": h,
+                    "aspect": round(ar, 3),
+                    "route": "pdfimages",
+                })
+            if extracted:
+                return extracted
+        except Exception:
+            pass
+    return extracted
 
 
 def docx_text(p: Path) -> str:
@@ -337,6 +439,9 @@ def main() -> int:
         route = None
         if ext == ".pdf":
             text, route = pdf_text(p)
+            figs = pdf_extract_figures(p, work / "extracted_figures")
+            if figs:
+                entry["extracted_figures"] = figs
             if text is None and extra_dir:
                 cand = extra_dir / (p.stem + ".txt")
                 if cand.exists():
@@ -362,7 +467,16 @@ def main() -> int:
             text, route = p.read_text(encoding="utf-8", errors="replace"), "text"
         elif ext in IMG_EXT:
             entry["kind"] = "image"
-            entry["note"] = "image material: inspect visually (or OCR) and cite as <file>#image"
+            dims = None
+            try:
+                from PIL import Image
+                with Image.open(p) as im:
+                    dims = list(im.size)
+            except Exception:
+                pass
+            entry["dimensions"] = dims
+            dim_str = f" ({dims[0]}x{dims[1]}px, aspect={dims[0]/max(1,dims[1]):.2f})" if dims else ""
+            entry["note"] = f"image material{dim_str}: inspect visually (or OCR) and cite as <file>#image"
             refs[f"{rel}#image"] = f"[image material: {rel}]"
         else:
             entry["kind"] = "other"
@@ -405,6 +519,11 @@ def main() -> int:
                "paper_index": paper_index}
     (work / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=2),
                                        encoding="utf-8")
+    all_extracted = [fg for f in files for fg in f.get("extracted_figures", [])]
+    if all_extracted:
+        lines_out.append("\n=== EXTRACTED PDF FIGURES (ready to embed via visuals[].file) ===")
+        for fg in all_extracted:
+            lines_out.append(f"  {fg['file']}  (pdf={fg['source_pdf']}, page={fg.get('page')}, {fg['width']}x{fg['height']}px, aspect={fg['aspect']})")
     (work / "sources.txt").write_text("\n".join(lines_out), encoding="utf-8")
     print("FILES:", len(files), "REFS:", len(refs), "ERRORS:", len(errors))
     print("PAPER_INDEX: figures=%d tables=%d sections=%d" % (
@@ -421,7 +540,7 @@ def main() -> int:
               f"blocks={len(f.get('blocks', []))}{extra} chars={f.get('chars', f.get('bytes'))}")
     for e in errors:
         print("  ERROR:", e)
-    print("NEXT: read work/sources.txt (anchors [bNNNN]), then write work/graphical_abstract.json")
+    print("NEXT: run inspect_template.py, read work/sources.txt + work/template_summary.txt, then write work/deck_plan.json")
     return 0
 
 

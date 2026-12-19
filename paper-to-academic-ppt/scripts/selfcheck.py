@@ -60,7 +60,7 @@ Figure 2 | Lactate gradients across tumour regions. Lactate signal is highest in
 
 Table 1 | Patient cohort characteristics (n = 24).
 
-Methods. Tissue sections (10 um) were analysed by MALDI-MSI at 50 um resolution. CD8 was detected by multiplex immunofluorescence. Lactate concentration was quantified against calibration standards. MCT1 inhibitor AZD3965 was administered to tumour-bearing mice for 7 days.
+Methods. Tissue sections (10 µm) were analysed by MALDI-MSI at 50 µm resolution. CD8 was detected by multiplex immunofluorescence. Lactate concentration was quantified against calibration standards. MCT1 inhibitor AZD3965 was administered to tumour-bearing mice for 7 days.
 
 Results. Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma (p < 0.001). CD8+ T cells were 58% lower in high-lactate regions than in low-lactate regions. In mice, MCT1 inhibition restored T-cell infiltration by 2.1-fold.
 
@@ -121,7 +121,7 @@ def build_plan(sources: dict) -> dict:
     b_fig1 = find_block(sources, "Figure 1 | Study design")
     b_fig2 = find_block(sources, "Figure 2 | Lactate gradients")
     b_tab = find_block(sources, "Table 1 | Patient cohort")
-    b_meth = find_block(sources, "MALDI-MSI at 50 um resolution")
+    b_meth = find_block(sources, "MALDI-MSI at 50 µm resolution")
     b_res = find_block(sources, "Lactate concentration was 3.2-fold higher")
     b_lim = find_block(sources, "The cohort included 24 patients")
     b_con = find_block(sources, "Lactate accumulation is associated")
@@ -136,7 +136,7 @@ def build_plan(sources: dict) -> dict:
         "body_pt": 20,
         "min_pt": 12,
         "page_numbers": True,
-        "footer_text": "Spatially resolved metabolomics | self-check deck",
+        "footer_text": "Spatially Resolved Metabolomics in PDAC · Departmental Seminar",
         "narrative": {
             "problem": "Pancreatic tumours exclude cytotoxic T cells; the metabolic signals are unclear.",
             "gap": "Whether lactate gradients shape T-cell infiltration had not been tested spatially.",
@@ -148,12 +148,12 @@ def build_plan(sources: dict) -> dict:
         "slides": [
             {"id": "s1", "role": "title", "layout": "Title Slide",
              "title": title,
-             "subtitle": "Departmental seminar · 8 min · synthetic self-check deck",
+             "subtitle": "Departmental Seminar (Immunology & Cancer Metabolism) · 8 min · Human & Mouse PDAC Study",
              "bullets": [],
              "evidence": [{"what": "text", "ref": b_title, "quote": title}],
              "notes": "Open by framing the clinical puzzle: pancreatic tumours are immunologically cold. Say that this talk moves from the metabolic signal to a testable intervention, and keep the audience's focus on the spatial evidence."},
             {"id": "s2", "role": "problem", "layout": "Title and Content",
-             "title": "Why do pancreatic tumours exclude cytotoxic T cells?",
+             "title": "Metabolic signals behind T-cell exclusion in PDAC remain undefined",
              "bullets": [
                  {"text": "Pancreatic ductal adenocarcinoma excludes cytotoxic T cells, but the metabolic signals are poorly defined.",
                   "source": b_abs,
@@ -168,9 +168,9 @@ def build_plan(sources: dict) -> dict:
             {"id": "s3", "role": "method", "layout": "Title and Content",
              "title": "Spatial metabolomics and multiplex imaging in human and mouse tumours",
              "bullets": [
-                 {"text": "MALDI-MSI at 50 um resolution on 10 um fresh-frozen sections.",
+                 {"text": "MALDI-MSI at 50 µm resolution on 10 µm fresh-frozen sections.",
                   "source": b_meth,
-                  "quote": "Tissue sections (10 um) were analysed by MALDI-MSI at 50 um resolution."},
+                  "quote": "Tissue sections (10 µm) were analysed by MALDI-MSI at 50 µm resolution."},
                  {"text": "CD8 by multiplex immunofluorescence; lactate quantified against calibration standards.",
                   "source": b_meth,
                   "quote": "CD8 was detected by multiplex immunofluorescence. Lactate concentration was quantified against calibration standards."},
@@ -180,11 +180,13 @@ def build_plan(sources: dict) -> dict:
              ],
              "evidence": [{"what": "section", "label": "Methods", "ref": b_meth},
                           {"what": "figure", "label": "Figure 1", "ref": b_fig1}],
-             "notes": "If asked about resolution: 50 um pixels can resolve tumour core versus stroma, not single cells, so T-cell density is measured in multiplex images registered to the same section. Transition: the first readout is the lactate gradient."},
+             "callout": "**Paired readout**: Co-registered MALDI-MSI (50 µm) + multiplex CD8 IF on identical 10 µm sections, followed by 7-day mouse MCT1 blockade.",
+             "citation": "Source: Methods & Figure 1 (MALDI-MSI + multiplex IF + AZD3965).",
+             "notes": "If asked about resolution: 50 µm pixels can resolve tumour core versus stroma, not single cells, so T-cell density is measured in multiplex images registered to the same section. Transition: the first readout is the lactate gradient."},
             {"id": "s4", "role": "results", "layout": "Title and Content",
              "title": "Lactate is 3.2-fold higher in the tumour core",
              "bullets": [
-                 {"text": "Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma (p < 0.001).",
+                 {"text": "**Core-to-stroma gradient**: Quantified at 3.2-fold higher concentration in tumour core vs adjacent stroma (p < 0.001).",
                   "source": b_res,
                   "quote": "Lactate concentration was 3.2-fold higher in the tumour core than in adjacent stroma (p < 0.001)."},
                  {"text": "Gradient quantified in n = 24 patients.",
@@ -195,21 +197,36 @@ def build_plan(sources: dict) -> dict:
              "visuals": [{"file": "figures/fig2.png",
                           "caption": "Figure 2 | Lactate gradients across tumour regions (n = 24 patients).",
                           "source_ref": b_fig2}],
+             "callout": "**Takeaway**: Steep tumour-core lactate elevation (3.2-fold, p < 0.001) establishes a robust metabolic gradient across all 24 patient tumours.",
+             "citation": "Source: Results & Figure 2 (n = 24 patients).",
              "notes": "Walk the audience across the bars from stroma to core before quoting the 3.2-fold number. Mention that p < 0.001 comes from the paired regional comparison and that the cohort table lists stage distribution if asked."},
             {"id": "s5", "role": "results", "layout": "Title and Content",
              "title": "CD8+ T cells are 58% lower in high-lactate regions",
              "bullets": [
-                 {"text": "CD8+ T cells were 58% lower in high-lactate regions than in low-lactate regions.",
+                 {"text": "**Spatial exclusion**: High-lactate regions show 58% fewer infiltrating CD8+ T cells than low-lactate zones.",
                   "source": b_res,
                   "quote": "CD8+ T cells were 58% lower in high-lactate regions than in low-lactate regions."},
-                 {"text": "In mice, MCT1 inhibition restored T-cell infiltration by 2.1-fold.",
+                 {"text": "**Preclinical rescue**: 7-day MCT1 blockade restores intratumoural T-cell infiltration by 2.1-fold in mice.",
                   "source": b_res,
                   "quote": "In mice, MCT1 inhibition restored T-cell infiltration by 2.1-fold."},
              ],
-             "evidence": [{"what": "section", "label": "Results", "ref": b_res}],
+             "evidence": [{"what": "section", "label": "Results", "ref": b_res},
+                          {"what": "table", "label": "Table 1", "ref": b_tab}, {"what": "section", "label": "Methods", "ref": b_meth}],
+             "table": {
+                 "headers": ["Readout", "Model", "Effect Size"],
+                 "rows": [
+                     ["Tumour-core lactate", "Human PDAC (n = 24)", "3.2-fold higher (p < 0.001)"],
+                     ["CD8+ T-cell density", "High vs low lactate", "58% lower"],
+                     ["MCT1 inhibition (AZD3965)", "Mouse tumour (7 d)", "2.1-fold T-cell restoration"]
+                 ],
+                 "caption": "Summary of spatial association (human) and causal rescue (mouse).",
+                 "source_ref": b_res
+             },
+             "callout": "**Mechanistic distinction**: Human spatial data establish association; mouse MCT1 blockade provides causal rescue evidence.",
+             "citation": "Source: Results & Table 1 (n = 24 human cohort; 7-day mouse AZD3965).",
              "notes": "Separate association from intervention: the human data show spatial association, while the rescue experiment in mice is causal evidence. Pause before the MCT1 result and flag that it is preclinical."},
             {"id": "s6", "role": "limitations", "layout": "Title and Content",
-             "title": "Single-centre cohort and mouse-only causality",
+             "title": "Small single-centre cohort and mouse-only causality limit clinical transfer",
              "bullets": [
                  {"text": "Cohort: 24 patients from a single centre.",
                   "source": b_lim, "quote": "The cohort included 24 patients from a single centre"},
@@ -218,6 +235,8 @@ def build_plan(sources: dict) -> dict:
                   "quote": "causality was tested only in mouse models; clinical benefit of MCT1 inhibition remains untested."},
              ],
              "evidence": [{"what": "section", "label": "Limitations", "ref": b_lim}],
+             "callout": "**Boundary**: Multi-centre human validation and clinical MCT1-blockade trials are required before therapeutic translation.",
+             "citation": "Source: Limitations (n = 24 single-centre cohort; preclinical mouse model).",
              "notes": "Anticipate the reviewer question about generalisability: a single centre and a small cohort limit external validity, and the rescue is preclinical. Transition to what would be needed for a clinical test."},
             {"id": "s7", "role": "conclusion", "layout": "Title and Content",
              "title": "Blocking lactate transport can re-enable anti-tumour immunity",
@@ -225,11 +244,13 @@ def build_plan(sources: dict) -> dict:
                  {"text": "Lactate accumulation is associated with T-cell exclusion in pancreatic cancer.",
                   "source": b_con,
                   "quote": "Lactate accumulation is associated with T-cell exclusion in pancreatic cancer"},
-                 {"text": "Blocking lactate transport can re-enable anti-tumour immunity in mice.",
+                 {"text": "**Preclinical proof of concept**: Pharmacological MCT1 inhibition restores anti-tumour T-cell entry in mice.",
                   "source": b_con,
                   "quote": "blocking lactate transport can re-enable anti-tumour immunity in mice."},
              ],
              "evidence": [{"what": "section", "label": "Conclusion", "ref": b_con}],
+             "callout": "**Take-home**: Tumour lactate gradients mark T-cell exclusion in human PDAC, and MCT1 inhibition causally restores infiltration in mice.",
+             "citation": "Source: Conclusion & Results (human spatial association + mouse causal rescue).",
              "notes": "Close on the two-part take-home: spatial association in patients plus a causal rescue in mice. Offer the next step as a biomarker-stratified trial of MCT1 inhibition and invite questions about the cohort."},
         ],
         "uncertainty": [

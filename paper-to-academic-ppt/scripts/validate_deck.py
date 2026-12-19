@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pptxlib  # noqa: E402
 from extract_sources import resolve_ref  # noqa: E402
 from validate_plan import (norm, norm_role, number_in_text, slide_numbers,  # noqa: E402
-                           layout_by_name)
+                           layout_by_name, LEAK_RE)
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -47,6 +47,36 @@ def img_size_bytes(data: bytes) -> tuple[int, int] | None:
         w, h = struct.unpack(">II", data[16:24])
         return int(w), int(h)
     return None
+
+
+def check_slide_collisions(shapes: list[dict]) -> list[str]:
+    """Detect geometric bounding-box overlaps among visible text/pic/table shapes."""
+    boxes = []
+    for idx, sh in enumerate(shapes):
+        x, y, w, h = sh.get("x"), sh.get("y"), sh.get("w"), sh.get("h")
+        if x is None or y is None or not w or not h or w <= 0 or h <= 0:
+            continue
+        kind = sh.get("kind")
+        txt = (sh.get("text") or "").strip()
+        # Ignore decorative background rectangles that have no text
+        if kind == "sp" and not txt:
+            continue
+        label = f"{kind}({sh.get('ph_type') or sh.get('name') or idx})"
+        boxes.append((x, y, x + w, y + h, w * h, kind, label))
+    hits = []
+    for i in range(len(boxes)):
+        ax0, ay0, ax1, ay1, aa, ak, al = boxes[i]
+        for j in range(i + 1, len(boxes)):
+            bx0, by0, bx1, by1, ba, bk, bl = boxes[j]
+            ix = min(ax1, bx1) - max(ax0, bx0)
+            iy = min(ay1, by1) - max(ay0, by0)
+            if ix <= 100000 or iy <= 100000:  # < ~0.11 in tolerance
+                continue
+            inter = ix * iy
+            ratio = inter / max(1, min(aa, ba))
+            if ratio > 0.12:
+                hits.append(f"{al} overlaps {bl} ({ratio:.0%})")
+    return hits
 
 
 def main() -> int:
@@ -138,7 +168,7 @@ def main() -> int:
             if sizes and min(sizes) < max(16, min_pt):
                 errors.append(f"D2 slide {sid}: title font {min(sizes)}pt < minimum")
         # D3 body
-        bullets = [b if isinstance(b, str) else b.get("text", "") for b in sp.get("bullets", [])]
+        bullets = [re.sub(r"\*\*", "", b if isinstance(b, str) else b.get("text", "")) for b in sp.get("bullets", [])]
         body_shapes = [sh for sh in s["shapes"] if sh["kind"] == "sp" and sh.get("ph_type") not in ("title", "ctrTitle")
                        and sh.get("text")]
         if bullets:
@@ -196,7 +226,7 @@ def main() -> int:
                 if rel > 0.03 and not crop:
                     errors.append(f"D5 slide {sid}: picture stretched (aspect {ar_box:.3f} vs source {ar_src:.3f})")
         # D6 footer / page number
-        if plan.get("page_numbers", True):
+        if plan.get("page_numbers", True) and norm_role(sp.get("role")) != "title":
             layout = layout_by_name(tprofile, sp.get("layout"))
             inherited = bool(layout and any(ph.get("type") == "sldNum" for ph in layout.get("placeholders", [])))
             has_num = any(sh["kind"] == "sp" and (sh.get("text") or "").strip() == str(i) for sh in s["shapes"])
@@ -224,12 +254,26 @@ def main() -> int:
                 t = resolve_ref(sources, b["source"])
                 if t:
                     texts.append(t)
+        tbl_spec = sp.get("table") if isinstance(sp.get("table"), dict) else None
+        if tbl_spec and tbl_spec.get("source_ref"):
+            t = resolve_ref(sources, tbl_spec["source_ref"])
+            if t:
+                texts.append(t)
         slide_text = title + "\n" + "\n".join(bullets)
         for n in slide_numbers(slide_text):
             if not any(number_in_text(n, t) for t in texts):
                 errors.append(f"D7 slide {sid}: number {n!r} not in cited evidence/sources")
+        # D9 geometric bounding-box overlap & internal marker leakage
+        for col in check_slide_collisions(s.get("shapes", [])):
+            errors.append(f"D9 slide {sid}: {col}")
+        for sh in s.get("shapes", []):
+            sh_txt = (sh.get("text") or "").strip()
+            if sh_txt:
+                lm = LEAK_RE.search(sh_txt)
+                if lm:
+                    errors.append(f"D9 slide {sid}: internal marker {lm.group(0)!r} leaked in built slide text")
         checks["slides"].append({"id": sid, "layout": s.get("layout_name"), "notes_chars": len(notes),
-                                 "bullets": len(bullets)})
+                                 "bullets": len(bullets), "role": norm_role(sp.get("role"))})
 
     # D8 render
     if not render:

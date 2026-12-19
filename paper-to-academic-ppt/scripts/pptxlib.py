@@ -587,32 +587,137 @@ def _subtitle_ph(slide):
     return None
 
 
-def _body_ph(slide):
+def _body_phs(slide) -> list:
+    """Return all body/object/content/picture placeholders sorted left-to-right."""
+    found = []
     for sh in slide.placeholders:
         try:
             t = str(sh.placeholder_format.type)
             i = sh.placeholder_format.idx
         except Exception:
             continue
-        if "BODY" in t or "OBJECT" in t or "CONTENT" in t:
-            return sh
-        if i == 1 and "SUBTITLE" not in t and "TITLE" not in t:
+        if any(k in t for k in ("BODY", "OBJECT", "CONTENT", "PICTURE", "CHART", "TABLE")):
+            found.append(sh)
+        elif i >= 1 and not any(k in t for k in ("TITLE", "SUBTITLE", "FOOTER", "SLIDE_NUMBER", "DATE")):
+            found.append(sh)
+    found.sort(key=lambda s: (int(s.left), int(s.top)))
+    return found
+
+
+def _body_ph(slide):
+    phs = _body_phs(slide)
+    return phs[0] if phs else None
+
+
+def _footer_ph(slide):
+    for sh in slide.placeholders:
+        try:
+            t = str(sh.placeholder_format.type)
+        except Exception:
+            continue
+        if "FOOTER" in t or "FTR" in t.upper():
             return sh
     return None
 
 
-def _set_text_frame(tf, paragraphs: list[str], pt: float, align=None, bold=False):
+def _slidenum_ph(slide):
+    for sh in slide.placeholders:
+        try:
+            t = str(sh.placeholder_format.type)
+        except Exception:
+            continue
+        if "SLIDE_NUMBER" in t or "SLDNUM" in t.upper():
+            return sh
+    return None
+
+
+def _remove_unused_placeholders(slide, used_ids: set[int]) -> int:
+    """Remove empty unused content/subtitle placeholders so no 'Click to add text' ghosts appear."""
+    removed = 0
+    for sh in list(slide.placeholders):
+        if sh.shape_id in used_ids:
+            continue
+        try:
+            t = str(sh.placeholder_format.type)
+        except Exception:
+            continue
+        if any(k in t for k in ("FOOTER", "SLIDE_NUMBER", "DATE")):
+            continue
+        txt = ""
+        try:
+            if sh.has_text_frame:
+                txt = sh.text_frame.text.strip()
+        except Exception:
+            pass
+        if not txt:
+            sp = sh._element
+            parent = sp.getparent()
+            if parent is not None:
+                parent.remove(sp)
+                removed += 1
+    return removed
+
+
+def _parse_hex_rgb(val: str | None, fallback: tuple[int, int, int]) -> tuple[int, int, int]:
+    if not val:
+        return fallback
+    s = re.sub(r"[^0-9A-Fa-f]", "", str(val))
+    if len(s) == 6:
+        return int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+    return fallback
+
+
+def _theme_colors(template_profile: dict | None) -> dict[str, tuple[int, int, int]]:
+    colors = {}
+    for m in (template_profile or {}).get("masters", []):
+        tc = m.get("theme_colors") or m.get("colors") or {}
+        if tc:
+            colors = tc
+            break
+    accent = _parse_hex_rgb(colors.get("accent1"), (30, 58, 95))
+    accent2 = _parse_hex_rgb(colors.get("accent2"), (42, 123, 136))
+    dark = _parse_hex_rgb(colors.get("dk1") or colors.get("dk2"), (31, 41, 55))
+    muted = (96, 108, 124)
+    # soft tint of accent for callout/table alternating rows
+    tint = (min(255, int(accent[0] * 0.10 + 230)),
+            min(255, int(accent[1] * 0.10 + 230)),
+            min(255, int(accent[2] * 0.10 + 230)))
+    return {"accent": accent, "accent2": accent2, "dark": dark, "muted": muted, "tint": tint}
+
+
+def _add_formatted_runs(p, text: str, pt: float, bold: bool = False, color=None):
+    """Support **bold lead-in** inline segments cleanly."""
+    from pptx.util import Pt
+    from pptx.dml.color import RGBColor
+    parts = re.split(r"(\*\*[^*]+\*\*)", text)
+    for part in parts:
+        if not part:
+            continue
+        is_b = bold or (part.startswith("**") and part.endswith("**") and len(part) > 4)
+        clean = part[2:-2] if (part.startswith("**") and part.endswith("**") and len(part) > 4) else part
+        run = p.add_run()
+        run.text = clean
+        run.font.size = Pt(pt)
+        if is_b:
+            run.font.bold = True
+        if color is not None:
+            run.font.color.rgb = RGBColor(*color)
+
+
+def _set_text_frame(tf, paragraphs: list, pt: float, align=None, bold=False, color=None, space_after_pt: float = 6.0):
     from pptx.util import Pt
     tf.clear()
-    for i, text in enumerate(paragraphs):
+    for i, item in enumerate(paragraphs):
+        if isinstance(item, dict):
+            text = str(item.get("text", ""))
+            level = int(item.get("level", 0) or 0)
+        else:
+            text = str(item)
+            level = 0
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        run = p.add_run()
-        run.text = text
-        run.font.size = Pt(pt)
-        if bold:
-            run.font.bold = True
-        p.space_after = Pt(6)
-        p.level = 0
+        _add_formatted_runs(p, text, pt=max(10.0, pt - (2.0 if level > 0 else 0.0)), bold=bold, color=color)
+        p.space_after = Pt(space_after_pt)
+        p.level = max(0, min(2, level))
         if align is not None:
             p.alignment = align
     tf.word_wrap = True
@@ -634,162 +739,389 @@ def _content_box(prs, slide, lprof, template_profile) -> tuple[int, int, int, in
     W = prs.slide_width
     H = prs.slide_height
     mx = int(W * 0.06)
-    return mx, int(H * 0.22), W - 2 * mx, int(H * 0.66)
+    return mx, int(H * 0.22), W - 2 * mx, int(H * 0.64)
+
+
+def _resolve_visual_path(img: str, assets_dir: Path, work_dir: Path | None) -> Path | None:
+    cands = [assets_dir / img]
+    if work_dir is not None:
+        cands.append(work_dir / img)
+        cands.append(work_dir / "extracted_figures" / Path(img).name)
+    cands.append(Path(img))
+    for c in cands:
+        if c.exists() and c.is_file():
+            return c
+    return None
+
+
+def _render_native_table(slide, tbl_spec: dict, box: tuple[int, int, int, int],
+                         colors: dict, min_pt: float) -> dict:
+    """Render a structured table as an editable native PPTX table inside box."""
+    from pptx.util import Emu, Pt
+    from pptx.dml.color import RGBColor
+    from pptx.enum.text import PP_ALIGN
+
+    headers = [str(h) for h in (tbl_spec.get("headers") or [])]
+    rows = [[str(c) for c in r] for r in (tbl_spec.get("rows") or [])]
+    if not headers and not rows:
+        return {}
+    ncols = max(len(headers), max((len(r) for r in rows), default=0))
+    if ncols == 0:
+        return {}
+    nrows = (1 if headers else 0) + len(rows)
+    bx, by, bw, bh = box
+    cap = tbl_spec.get("caption")
+    cap_h = int(0.32 * EMU_IN) if cap else 0
+    avail_h = max(int(0.8 * EMU_IN), bh - cap_h - int(0.06 * EMU_IN))
+    # estimate row height and font size cleanly
+    t_pt = max(min_pt - 1, min(13.0, 13.0 if nrows <= 6 else 11.0))
+    row_h = min(int(0.62 * EMU_IN), int(avail_h / max(1, nrows)))
+    th = min(avail_h, row_h * nrows)
+    ty = by + max(0, int((avail_h - th) * 0.25))
+
+    shape = slide.shapes.add_table(nrows, ncols, Emu(bx), Emu(ty), Emu(bw), Emu(th))
+    tbl = shape.table
+    # Content-proportional column widths (prevents cramping long metric/label columns)
+    max_lens = []
+    for c in range(ncols):
+        lens = [len(headers[c]) if c < len(headers) else 4]
+        lens += [len(r[c]) if c < len(r) else 2 for r in rows]
+        max_lens.append(max(6, min(36, max(lens))))
+    tot_len = sum(max_lens)
+    for c in range(ncols):
+        tbl.columns[c].width = Emu(int(bw * max_lens[c] / tot_len))
+
+    r_idx = 0
+    if headers:
+        for c in range(ncols):
+            cell = tbl.cell(0, c)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = RGBColor(*colors["accent"])
+            tf = cell.text_frame
+            tf.clear()
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            run = p.add_run()
+            run.text = headers[c] if c < len(headers) else ""
+            run.font.size = Pt(t_pt)
+            run.font.bold = True
+            run.font.color.rgb = RGBColor(255, 255, 255)
+            p.alignment = PP_ALIGN.LEFT if c == 0 else PP_ALIGN.CENTER
+        r_idx = 1
+
+    for ri, row in enumerate(rows):
+        fill_rgb = colors["tint"] if ri % 2 == 1 else (255, 255, 255)
+        for c in range(ncols):
+            cell = tbl.cell(r_idx + ri, c)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = RGBColor(*fill_rgb)
+            tf = cell.text_frame
+            tf.clear()
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            run = p.add_run()
+            run.text = row[c] if c < len(row) else ""
+            run.font.size = Pt(max(10.0, t_pt - 0.5))
+            run.font.color.rgb = RGBColor(*colors["dark"])
+            p.alignment = PP_ALIGN.LEFT if c == 0 else PP_ALIGN.CENTER
+
+    if cap:
+        ctop = min(by + bh - cap_h, ty + th + int(0.05 * EMU_IN))
+        cb = slide.shapes.add_textbox(Emu(bx), Emu(ctop), Emu(bw), Emu(cap_h))
+        _set_text_frame(cb.text_frame, [cap], max(9.5, min_pt - 2), color=colors["muted"], space_after_pt=2.0)
+    return {"rows": nrows, "cols": ncols, "font_pt": t_pt, "placed_emu": [bx, ty, bw, th]}
 
 
 def build_deck(template_path: str | Path, plan: dict, out_pptx: str | Path,
                assets_dir: str | Path, template_profile: dict | None = None,
-               build_report: dict | None = None) -> dict:
-    """Build a deck from a template + deck_plan using python-pptx (primary path)."""
+               build_report: dict | None = None, work_dir: str | Path | None = None) -> dict:
+    """Build an academic PPTX from template + deck_plan using python-pptx (zero-overlap layout)."""
     if not _import_pptx():
         if not _try_install_pptx():
             return build_minimal_deck(plan, out_pptx, assets_dir)
     from pptx import Presentation
     from pptx.util import Emu, Pt
     from pptx.enum.text import PP_ALIGN
+    from pptx.enum.shapes import MSO_SHAPE
     from pptx.dml.color import RGBColor
 
     template_path = Path(template_path)
     out_pptx = Path(out_pptx)
     assets_dir = Path(assets_dir)
+    wdir = Path(work_dir) if work_dir else None
     prs = Presentation(str(template_path))
     report = {"builder": "python-pptx", "template": str(template_path), "slides": [],
               "removed_template_slides": 0, "warnings": [], "fallbacks": []}
     report["removed_template_slides"] = remove_all_slides(prs)
     if template_profile is None:
         template_profile = inspect_pptx(template_path)
+    colors = _theme_colors(template_profile)
     master = template_profile["masters"][0] if template_profile.get("masters") else {}
-    default_title_pt = master.get("font_sizes", {}).get("title", 32) or 32
-    default_body_pt = master.get("font_sizes", {}).get("body", 20) or 20
-    title_pt_start = float(plan.get("title_pt") or default_title_pt)
-    body_pt_start = float(plan.get("body_pt") or default_body_pt)
+    default_title_pt = master.get("font_sizes", {}).get("title", 30) or 30
+    default_body_pt = master.get("font_sizes", {}).get("body", 19) or 19
+    title_pt_start = float(plan.get("title_pt") or min(default_title_pt, 30))
+    body_pt_start = float(plan.get("body_pt") or min(default_body_pt, 19))
     min_pt = float(plan.get("min_pt") or 12)
     page_numbers = plan.get("page_numbers", True)
     footer_text = plan.get("footer_text")
+    W, H = int(prs.slide_width), int(prs.slide_height)
 
     for i, spec in enumerate(plan.get("slides", []), start=1):
+        role = (spec.get("role") or "").strip().lower()
         layout = find_layout(prs, spec.get("layout"), spec.get("layout_type"))
         if layout is None:
             report["warnings"].append(f"slide {i}: no layout found; using first layout")
             layout = prs.slide_layouts[0]
         slide = prs.slides.add_slide(layout)
-        srep = {"index": i, "layout": layout.name, "title_pt": None, "body_pt": None,
+        used_ids: set[int] = set()
+        srep = {"index": i, "role": role, "layout": layout.name, "title_pt": None, "body_pt": None,
                 "placeholders_filled": [], "fallback_textbox": False, "pictures": [],
-                "notes": False, "page_number": False}
-        # title
+                "table": None, "callout": False, "citation": False, "layout_mode": "single",
+                "removed_ghost_placeholders": 0, "notes": False, "page_number": False}
+
+        # 1. Title (with 15% safety headroom for cross-font LibreOffice rendering)
         title = spec.get("title", "")
         tph = _title_ph(slide)
-        tbox = None
         if tph is not None:
-            tbox = (tph.left, tph.top, tph.width, tph.height)
+            tbox = (int(tph.left), int(tph.top), int(tph.width), int(tph.height))
         else:
-            W, H = prs.slide_width, prs.slide_height
-            tbox = (int(W * 0.06), int(H * 0.04), int(W * 0.88), int(H * 0.12))
-        tfit = fit_title(title, tbox[2], tbox[3], start_pt=title_pt_start, min_pt=max(16, min_pt))
+            tbox = (int(W * 0.06), int(H * 0.04), int(W * 0.88), int(H * 0.13))
+        tfit = fit_title(title, tbox[2], int(tbox[3] * 0.86), start_pt=title_pt_start, min_pt=max(16, min_pt))
         if tph is not None:
-            tph.left, tph.top, tph.width, tph.height = [Emu(int(v)) for v in tbox]
-            _set_text_frame(tph.text_frame, [title], tfit["pt"], bold=True)
+            tph.left, tph.top, tph.width, tph.height = [Emu(v) for v in tbox]
+            _set_text_frame(tph.text_frame, [title], tfit["pt"], bold=True, space_after_pt=2.0)
             srep["placeholders_filled"].append("title")
+            used_ids.add(tph.shape_id)
         else:
             tb = slide.shapes.add_textbox(Emu(tbox[0]), Emu(tbox[1]), Emu(tbox[2]), Emu(tbox[3]))
-            _set_text_frame(tb.text_frame, [title], tfit["pt"], bold=True)
+            _set_text_frame(tb.text_frame, [title], tfit["pt"], bold=True, space_after_pt=2.0)
             srep["fallback_textbox"] = True
         srep["title_pt"] = tfit["pt"]
         srep["title_fit"] = tfit
 
-        # subtitle (title slide) — filled into the layout's subtitle placeholder
+        # 2. Subtitle (title slide)
         subtitle = spec.get("subtitle", "")
         if subtitle:
             sph = _subtitle_ph(slide)
             if sph is not None:
-                _set_text_frame(sph.text_frame, [subtitle], max(14, min(title_pt_start - 10, 20)))
+                _set_text_frame(sph.text_frame, [subtitle], max(14, min(title_pt_start - 10, 19)),
+                                color=colors["muted"], space_after_pt=4.0)
                 srep["placeholders_filled"].append("subtitle")
+                used_ids.add(sph.shape_id)
             else:
-                W, H = prs.slide_width, prs.slide_height
-                sb = slide.shapes.add_textbox(Emu(int(W * 0.06)), Emu(int(H * 0.72)),
-                                              Emu(int(W * 0.88)), Emu(int(0.6 * EMU_IN)))
-                _set_text_frame(sb.text_frame, [subtitle], 18)
+                sb = slide.shapes.add_textbox(Emu(int(W * 0.06)), Emu(int(H * 0.62)),
+                                              Emu(int(W * 0.88)), Emu(int(0.85 * EMU_IN)))
+                _set_text_frame(sb.text_frame, [subtitle], 18, color=colors["muted"], space_after_pt=4.0)
                 srep["fallback_textbox"] = True
 
-        # body bullets
+        # 3. Bottom chrome reservation (footer, citation, callout) -> guarantees zero overlap
+        footer_top = int(H * 0.925)
+        citation = (spec.get("citation") or "").strip()
+        callout = (spec.get("callout") or "").strip()
+        citation_top = int(H * 0.882) if citation else footer_top
+        callout_h = int(H * 0.082)
+        callout_top = (citation_top - callout_h - int(H * 0.012)) if callout else citation_top
+        content_bottom = callout_top - int(H * 0.018)
+
+        # 4. Prepare bullets + visuals + table
         lprof = profile_layout(template_profile, layout.name)
-        bullets = [b if isinstance(b, str) else b.get("text", "") for b in spec.get("bullets", [])]
-        bph = _body_ph(slide)
-        if bph is not None:
-            bbox = (bph.left, bph.top, bph.width, bph.height)
-        else:
-            bbox = _content_box(prs, slide, lprof, template_profile)
-        bfit = fit_paragraphs(bullets, bbox[2], bbox[3], start_pt=body_pt_start,
-                              min_pt=min_pt) if bullets else {"pt": body_pt_start, "fits": True}
-        if bullets:
-            if bph is not None:
-                bph.left, bph.top, bph.width, bph.height = [Emu(int(v)) for v in bbox]
-                _set_text_frame(bph.text_frame, bullets, bfit["pt"])
-                srep["placeholders_filled"].append("body")
+        raw_bullets = spec.get("bullets", []) or []
+        bullet_items = []
+        bullet_plain = []
+        for b in raw_bullets:
+            if isinstance(b, dict):
+                txt = str(b.get("text", "")).strip()
+                if txt:
+                    bullet_items.append({"text": txt, "level": int(b.get("level", 0) or 0)})
+                    bullet_plain.append(re.sub(r"\*\*", "", txt))
             else:
-                tb = slide.shapes.add_textbox(Emu(bbox[0]), Emu(bbox[1]), Emu(bbox[2]), Emu(bbox[3]))
-                _set_text_frame(tb.text_frame, ["• " + b for b in bullets], bfit["pt"])
+                txt = str(b).strip()
+                if txt:
+                    bullet_items.append({"text": txt, "level": 0})
+                    bullet_plain.append(re.sub(r"\*\*", "", txt))
+
+        valid_visuals = []
+        for vis in (spec.get("visuals", []) or []):
+            img = vis.get("file")
+            if not img:
+                continue
+            img_path = _resolve_visual_path(img, assets_dir, wdir)
+            if img_path is None:
+                report["warnings"].append(f"slide {i}: visual file missing: {img}")
+                continue
+            sz = image_size(img_path)
+            if sz is None:
+                report["warnings"].append(f"slide {i}: cannot read image size: {img}")
+                continue
+            valid_visuals.append((vis, img_path, sz))
+
+        tbl_spec = spec.get("table") if isinstance(spec.get("table"), dict) else None
+        has_bullets = bool(bullet_items)
+        has_media = bool(valid_visuals) or bool(tbl_spec)
+
+        bphs = _body_phs(slide)
+        if bphs:
+            raw_box = (int(bphs[0].left), int(bphs[0].top), int(bphs[0].width), int(bphs[0].height))
+            if len(bphs) >= 2:
+                x0 = min(int(b.left) for b in bphs[:2])
+                y0 = min(int(b.top) for b in bphs[:2])
+                x1 = max(int(b.left) + int(b.width) for b in bphs[:2])
+                y1 = max(int(b.top) + int(b.height) for b in bphs[:2])
+                full_box = (x0, y0, x1 - x0, min(y1, content_bottom) - y0)
+            else:
+                full_box = (raw_box[0], raw_box[1], raw_box[2], min(raw_box[1] + raw_box[3], content_bottom) - raw_box[1])
+        else:
+            cb = _content_box(prs, slide, lprof, template_profile)
+            full_box = (cb[0], cb[1], cb[2], min(cb[1] + cb[3], content_bottom) - cb[1])
+
+        # Guarantee positive content height
+        if full_box[3] < int(1.5 * EMU_IN):
+            full_box = (full_box[0], full_box[1], full_box[2], max(int(1.5 * EMU_IN), content_bottom - full_box[1]))
+
+        # Decide bullet_box and media_box with ZERO overlap
+        bullet_box = full_box
+        media_box = full_box
+        mode = (spec.get("layout_mode") or "auto").strip().lower()
+        if has_bullets and has_media:
+            if len(bphs) >= 2 and mode != "stacked":
+                b0, b1 = bphs[0], bphs[1]
+                bullet_box = (int(b0.left), int(b0.top), int(b0.width), min(int(b0.top) + int(b0.height), content_bottom) - int(b0.top))
+                media_box = (int(b1.left), int(b1.top), int(b1.width), min(int(b1.top) + int(b1.height), content_bottom) - int(b1.top))
+                srep["layout_mode"] = "two_placeholder"
+            else:
+                single_wide = (len(valid_visuals) == 1 and not tbl_spec and (valid_visuals[0][2][0] / max(1, valid_visuals[0][2][1])) > 2.2)
+                if mode == "stacked" or (mode == "auto" and single_wide):
+                    gutter = int(full_box[3] * 0.04)
+                    bh_top = int(full_box[3] * 0.38)
+                    bullet_box = (full_box[0], full_box[1], full_box[2], bh_top)
+                    media_box = (full_box[0], full_box[1] + bh_top + gutter, full_box[2], full_box[3] - bh_top - gutter)
+                    srep["layout_mode"] = "stacked"
+                else:
+                    gutter = int(full_box[2] * 0.035)
+                    bw_left = int(full_box[2] * 0.455)
+                    bullet_box = (full_box[0], full_box[1], bw_left, full_box[3])
+                    media_box = (full_box[0] + bw_left + gutter, full_box[1], full_box[2] - bw_left - gutter, full_box[3])
+                    srep["layout_mode"] = "two_column"
+        elif has_media:
+            srep["layout_mode"] = "media_full"
+        else:
+            srep["layout_mode"] = "single"
+
+        # 5. Fill bullets into bullet_box (actually resizing bph so geometry matches!)
+        bfit = fit_paragraphs(bullet_plain, bullet_box[2], int(bullet_box[3] * 0.88),
+                              start_pt=body_pt_start, min_pt=min_pt) if has_bullets else {"pt": body_pt_start, "fits": True}
+        if has_bullets:
+            sp_after = 9.0 if len(bullet_items) <= 4 else 5.5
+            if bphs:
+                bph = bphs[0]
+                bph.left, bph.top, bph.width, bph.height = [Emu(v) for v in bullet_box]
+                _set_text_frame(bph.text_frame, bullet_items, bfit["pt"], color=colors["dark"], space_after_pt=sp_after)
+                srep["placeholders_filled"].append("body")
+                used_ids.add(bph.shape_id)
+            else:
+                tb = slide.shapes.add_textbox(Emu(bullet_box[0]), Emu(bullet_box[1]), Emu(bullet_box[2]), Emu(bullet_box[3]))
+                prefixed = [{"text": "• " + it["text"], "level": it["level"]} for it in bullet_items]
+                _set_text_frame(tb.text_frame, prefixed, bfit["pt"], color=colors["dark"], space_after_pt=sp_after)
                 srep["fallback_textbox"] = True
                 report["fallbacks"].append(f"slide {i}: no body placeholder in layout '{layout.name}', added textbox")
         srep["body_pt"] = bfit["pt"]
         srep["body_fit"] = bfit
 
-        # pictures / figures
-        for j, vis in enumerate(spec.get("visuals", []) or [], start=1):
-            img = vis.get("file")
-            if not img:
-                continue
-            img_path = assets_dir / img
-            if not img_path.exists():
-                alt = Path(img)
-                img_path = alt if alt.exists() else img_path
-            if not img_path.exists():
-                report["warnings"].append(f"slide {i}: visual file missing: {img}")
-                continue
-            size = image_size(img_path)
-            if size is None:
-                report["warnings"].append(f"slide {i}: cannot read image size: {img}")
-                continue
-            # picture box: content box; if bullets exist, use lower/right half
-            if bullets:
-                px, py, pw, ph = bbox[0], bbox[1] + int(bbox[3] * 0.45), bbox[2], int(bbox[3] * 0.55)
+        # 6. Render native table (if present) and/or multi-visual grid inside media_box
+        if tbl_spec and valid_visuals:
+            gutter = int(media_box[3] * 0.04)
+            th_h = int(media_box[3] * 0.48)
+            tbl_box = (media_box[0], media_box[1], media_box[2], th_h)
+            vis_box = (media_box[0], media_box[1] + th_h + gutter, media_box[2], media_box[3] - th_h - gutter)
+        else:
+            tbl_box = media_box
+            vis_box = media_box
+
+        if tbl_spec:
+            srep["table"] = _render_native_table(slide, tbl_spec, tbl_box, colors, min_pt)
+
+        n_vis = len(valid_visuals)
+        if n_vis > 0:
+            vx, vy, vw, vh = vis_box
+            cols = n_vis if n_vis <= 3 else 2
+            rows_g = 1 if n_vis <= 3 else (n_vis + 1) // 2
+            gx = int(vw * 0.03) if cols > 1 else 0
+            gy = int(vh * 0.04) if rows_g > 1 else 0
+            cell_w = int((vw - gx * (cols - 1)) / cols)
+            cell_h = int((vh - gy * (rows_g - 1)) / rows_g)
+            for idx_v, (vis, img_path, sz) in enumerate(valid_visuals):
+                r_g = idx_v // cols
+                c_g = idx_v % cols
+                cx = vx + c_g * (cell_w + gx)
+                cy = vy + r_g * (cell_h + gy)
+                cap = (vis.get("caption") or "").strip()
+                cap_h = int(0.36 * EMU_IN) if cap else 0
+                img_avail_h = max(int(0.6 * EMU_IN), cell_h - cap_h - int(0.05 * EMU_IN))
+                w_fit, h_fit, _ = aspect_fit(sz[0], sz[1], cell_w, img_avail_h)
+                left = int(cx + (cell_w - w_fit) / 2)
+                top = int(cy + (img_avail_h - h_fit) / 2)
+                slide.shapes.add_picture(str(img_path), Emu(left), Emu(top), Emu(int(w_fit)), Emu(int(h_fit)))
+                srep["pictures"].append({"file": str(img_path.name), "source_px": list(sz),
+                                         "placed_emu": [left, top, int(w_fit), int(h_fit)],
+                                         "scale_x": round(w_fit / sz[0], 4), "scale_y": round(h_fit / sz[1], 4),
+                                         "aspect_preserved": abs((w_fit / sz[0]) - (h_fit / sz[1])) < 1e-3})
+                if cap:
+                    ctop = min(cy + cell_h - cap_h, top + int(h_fit) + int(0.04 * EMU_IN))
+                    cb = slide.shapes.add_textbox(Emu(cx), Emu(ctop), Emu(cell_w), Emu(cap_h))
+                    _set_text_frame(cb.text_frame, [cap], max(9.5, min_pt - 2), color=colors["muted"], space_after_pt=1.0)
+
+        # 7. Callout takeaway banner (if present)
+        if callout and role != "title":
+            mx = full_box[0]
+            mw = full_box[2]
+            bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(mx), Emu(callout_top), Emu(mw), Emu(callout_h))
+            bar.fill.solid()
+            bar.fill.fore_color.rgb = RGBColor(*colors["tint"])
+            bar.line.fill.background()
+            # left accent stripe
+            stripe = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(mx), Emu(callout_top), Emu(int(0.08 * EMU_IN)), Emu(callout_h))
+            stripe.fill.solid()
+            stripe.fill.fore_color.rgb = RGBColor(*colors["accent"])
+            stripe.line.fill.background()
+            tb = slide.shapes.add_textbox(Emu(mx + int(0.16 * EMU_IN)), Emu(callout_top + int(0.05 * EMU_IN)),
+                                          Emu(mw - int(0.24 * EMU_IN)), Emu(callout_h - int(0.08 * EMU_IN)))
+            _set_text_frame(tb.text_frame, [callout], max(11.5, min(14.0, body_pt_start - 5)),
+                            color=colors["dark"], space_after_pt=1.0)
+            srep["callout"] = True
+
+        # 8. Subtle per-slide human-readable citation line (if present)
+        if citation and role != "title":
+            cb = slide.shapes.add_textbox(Emu(full_box[0]), Emu(citation_top), Emu(full_box[2]), Emu(int(0.28 * EMU_IN)))
+            _set_text_frame(cb.text_frame, [citation], 9.5, color=colors["muted"], space_after_pt=0.0)
+            srep["citation"] = True
+
+        # 9. Footer & page number (properly populate placeholders when present; suppress page num on title slide)
+        if footer_text:
+            fph = _footer_ph(slide)
+            if fph is not None:
+                _set_text_frame(fph.text_frame, [footer_text], 9.5, color=colors["muted"], space_after_pt=0.0)
+                used_ids.add(fph.shape_id)
             else:
-                px, py, pw, ph = bbox
-            w, h, scale = aspect_fit(size[0], size[1], pw, ph)
-            left = int(px + (pw - w) / 2)
-            top = int(py + (ph - h) / 2)
-            pic = slide.shapes.add_picture(str(img_path), Emu(left), Emu(top), Emu(int(w)), Emu(int(h)))
-            srep["pictures"].append({"file": str(img_path.name), "source_px": list(size),
-                                     "placed_emu": [left, top, int(w), int(h)],
-                                     "scale_x": round(w / size[0], 4), "scale_y": round(h / size[1], 4),
-                                     "aspect_preserved": abs((w / size[0]) - (h / size[1])) < 1e-3})
-            cap = vis.get("caption")
-            if cap:
-                ctop = min(prs.slide_height - int(0.6 * EMU_IN), top + int(h) + int(0.04 * EMU_IN))
-                cb = slide.shapes.add_textbox(Emu(left), Emu(ctop), Emu(int(w)), Emu(int(0.35 * EMU_IN)))
-                _set_text_frame(cb.text_frame, [cap], max(10, min_pt - 2))
+                fb = slide.shapes.add_textbox(Emu(int(W * 0.06)), Emu(footer_top), Emu(int(W * 0.65)), Emu(int(0.28 * EMU_IN)))
+                _set_text_frame(fb.text_frame, [footer_text], 9.5, color=colors["muted"], space_after_pt=0.0)
 
-        # footer text / page number (only if the layout does not inherit them)
-        slide_ph_types = []
-        for _sh in slide.placeholders:
-            try:
-                slide_ph_types.append(str(_sh.placeholder_format.type))
-            except Exception:
-                pass
-        has_footer_ph = any("FOOTER" in t or "ftr" in t.lower() for t in slide_ph_types)
-        has_slidenum_ph = any("SLIDE_NUMBER" in t or "sldNum" in t.lower() for t in slide_ph_types)
-        W, H = prs.slide_width, prs.slide_height
-        if footer_text and not has_footer_ph:
-            fb = slide.shapes.add_textbox(Emu(int(W * 0.06)), Emu(int(H * 0.92)),
-                                          Emu(int(W * 0.6)), Emu(int(0.3 * EMU_IN)))
-            _set_text_frame(fb.text_frame, [footer_text], 9)
-        if page_numbers and not has_slidenum_ph:
-            nb = slide.shapes.add_textbox(Emu(int(W * 0.90)), Emu(int(H * 0.92)),
-                                          Emu(int(W * 0.06)), Emu(int(0.3 * EMU_IN)))
-            _set_text_frame(nb.text_frame, [str(i)], 10, align=PP_ALIGN.RIGHT)
-            srep["page_number"] = True
+        if page_numbers and role != "title":
+            nph = _slidenum_ph(slide)
+            if nph is not None:
+                _set_text_frame(nph.text_frame, [str(i)], 10, align=PP_ALIGN.RIGHT, color=colors["muted"], space_after_pt=0.0)
+                used_ids.add(nph.shape_id)
+                srep["page_number"] = True
+            else:
+                nb = slide.shapes.add_textbox(Emu(int(W * 0.90)), Emu(footer_top), Emu(int(W * 0.06)), Emu(int(0.28 * EMU_IN)))
+                _set_text_frame(nb.text_frame, [str(i)], 10, align=PP_ALIGN.RIGHT, color=colors["muted"], space_after_pt=0.0)
+                srep["page_number"] = True
+        elif role == "title":
+            srep["page_number"] = True  # title slide intentionally omits slide number
 
-        # speaker notes
+        # 10. Remove unused ghost placeholders
+        srep["removed_ghost_placeholders"] = _remove_unused_placeholders(slide, used_ids)
+
+        # 11. Speaker notes
         notes = spec.get("notes", "")
         if notes:
             slide.notes_slide.notes_text_frame.text = notes

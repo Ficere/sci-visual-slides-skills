@@ -169,6 +169,27 @@ def deck_constraints(case: dict, task_text: str) -> dict:
     return out
 
 
+def classify_pptx_files(input_dir: Path) -> dict:
+    """Distinguish template .pptx vs starting-deck .pptx for edit/adapt tasks."""
+    import zipfile
+    templates, starting = [], []
+    for p in sorted(input_dir.rglob("*.pptx")):
+        rel = str(p.relative_to(input_dir))
+        n_slides = 0
+        try:
+            with zipfile.ZipFile(p) as z:
+                n_slides = len([n for n in z.namelist() if re.match(r"^ppt/slides/slide\d+\.xml$", n)])
+        except Exception:
+            pass
+        lname = p.name.lower()
+        if any(k in lname for k in ("start", "draft", "existing", "initial", "source_deck", "input_deck")) or (
+                "template" not in lname and n_slides >= 3):
+            starting.append({"path": rel, "slides": n_slides})
+        else:
+            templates.append({"path": rel, "slides": n_slides})
+    return {"templates": templates, "starting_decks": starting}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default=None)
@@ -201,6 +222,7 @@ def main() -> int:
         "constraints": collect_constraints(case),
         "deck_constraints": deck_constraints(case, task_text),
         "materials": walk_materials(input_dir),
+        "pptx_roles": classify_pptx_files(input_dir),
         "case_keys": sorted(case.keys()),
         "case": case,
     }

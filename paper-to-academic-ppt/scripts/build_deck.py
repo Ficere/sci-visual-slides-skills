@@ -66,7 +66,7 @@ def main() -> int:
                 break
         basename = basename or "presentation"
     out_pptx = out / f"{basename}.pptx"
-    report = pptxlib.build_deck(template, plan, out_pptx, input_dir, profile)
+    report = pptxlib.build_deck(template, plan, out_pptx, input_dir, profile, work_dir=work)
     report["template"] = str(template)
     report["plan_slides"] = len(plan.get("slides", []))
     (work / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),

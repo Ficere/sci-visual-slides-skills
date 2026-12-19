@@ -68,6 +68,16 @@ NUM_RE = re.compile(r"(?<![\w./-])(\d[\d,]*(?:\.\d+)?%?)(?![\w])")
 EXEMPT_PREFIX = re.compile(r"(figure|fig\.?|table|tab\.?|step|section|slide|eq\.?|equation|图|表|第)\s*$", re.I)
 
 
+LEAK_RE = re.compile(
+    r"(\[b\d{3,5}\]|\bself[-_ ]?check\b|\.(?:md|txt|json|pdf)#b\d+|\bTODO\b|\bTBD\b|\u25a1)",
+    re.I,
+)
+BARE_HEADING_RE = re.compile(
+    r"^(introduction|background|methods?|methodology|results?|discussion|conclusions?|limitations?|summary|overview|references|引言|背景|方法|结果|讨论|结论|局限)$",
+    re.I,
+)
+UNIT_UM_RE = re.compile(r"\b\d+(?:\.\d+)?\s*um\b")
+
 def slide_numbers(text: str) -> list[str]:
     out = []
     for m in NUM_RE.finditer(text or ""):
@@ -219,8 +229,19 @@ def main() -> int:
         bullet_total += len(bullets)
         if len(bullets) > 6:
             warnings.append(f"W slide {sid}: {len(bullets)} bullets (>6 is dense)")
-        # numbers
-        slide_text = title + "\n" + "\n".join(bullet_texts)
+        # numbers (including native table cells if present)
+        tbl_spec = s.get("table") if isinstance(s.get("table"), dict) else None
+        tbl_texts = []
+        if tbl_spec:
+            if tbl_spec.get("source_ref"):
+                t_ref = resolve_ref(sources, tbl_spec["source_ref"])
+                if t_ref is None:
+                    errors.append(f"E8 slide {sid}: table.source_ref does not resolve: {tbl_spec['source_ref']!r}")
+                else:
+                    bullet_src_texts.append(t_ref)
+            for row in tbl_spec.get("rows") or []:
+                tbl_texts.extend(str(c) for c in row)
+        slide_text = title + "\n" + "\n".join(bullet_texts) + ("\n" + "\n".join(tbl_texts) if tbl_texts else "")
         all_texts = ev_texts + bullet_src_texts
         for n in slide_numbers(slide_text):
             if not any(number_in_text(n, t) for t in all_texts):
@@ -266,13 +287,52 @@ def main() -> int:
                 errors.append(f"E8 slide {sid}: visual[{j}] has no file")
                 continue
             p = input_dir / f
-            if not p.exists() and not Path(f).exists():
+            pw = work / f
+            if not p.exists() and not pw.exists() and not Path(f).exists():
                 errors.append(f"E8 slide {sid}: visual file not found: {f}")
             if not vis.get("caption"):
                 warnings.append(f"W slide {sid}: visual[{j}] has no caption (figure number/citation)")
             if vis.get("source_ref"):
                 if resolve_ref(sources, vis["source_ref"]) is None:
                     errors.append(f"E8 slide {sid}: visual[{j}] source_ref does not resolve: {vis['source_ref']!r}")
+
+        # E9 internal-marker leakage + academic quality hygiene
+        visible_chunks = [
+            ("title", title),
+            ("subtitle", s.get("subtitle") or ""),
+            ("callout", s.get("callout") or ""),
+            ("citation", s.get("citation") or ""),
+        ]
+        for bi, bt in enumerate(bullet_texts):
+            visible_chunks.append((f"bullet[{bi}]", bt))
+        for vi, vis in enumerate(s.get("visuals") or []):
+            visible_chunks.append((f"visual[{vi}].caption", vis.get("caption") or ""))
+        if tbl_spec:
+            visible_chunks.append(("table.caption", tbl_spec.get("caption") or ""))
+            for ri, row in enumerate(tbl_spec.get("rows") or []):
+                visible_chunks.append((f"table.row[{ri}]", " ".join(str(c) for c in row)))
+        for fld, txt_val in visible_chunks:
+            if not txt_val:
+                continue
+            lm = LEAK_RE.search(txt_val)
+            if lm:
+                errors.append(f"E9 slide {sid}: internal marker/placeholder {lm.group(0)!r} leaked in {fld}")
+            if UNIT_UM_RE.search(txt_val):
+                warnings.append(f"W slide {sid}: ASCII 'um' unit in {fld} — use proper 'µm'")
+        if role not in ("title", "outline", "closing"):
+            if BARE_HEADING_RE.match((title or "").strip()):
+                warnings.append(f"W slide {sid}: title {title!r} is a bare section heading, not a slide-level claim")
+            if bullet_texts:
+                tw = set(re.findall(r"[A-Za-z0-9\u4e00-\u9fff]+", (title or "").lower()))
+                b0w = set(re.findall(r"[A-Za-z0-9\u4e00-\u9fff]+", bullet_texts[0].lower()))
+                if len(tw) >= 4 and len(tw & b0w) / len(tw) > 0.78:
+                    warnings.append(f"W slide {sid}: bullet[0] largely repeats the slide title; make bullet add new evidence")
+
+    # E9 deck-level footer check
+    if plan.get("footer_text"):
+        lm = LEAK_RE.search(str(plan.get("footer_text")))
+        if lm:
+            errors.append(f"E9 footer_text: internal marker/placeholder {lm.group(0)!r} leaked in footer")
 
     # coverage
     missing_roles = [r for r in REQUIRED_ROLES if r not in roles_seen]

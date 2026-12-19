@@ -258,3 +258,16 @@ python3 "$SKILL/scripts/finalize.py" --input "$I" --work "$W" --output "$O"
 示例输入 `examples/synthetic_case/`（`case_id=SELF-PPT-01`）与示例输出
 `examples/example_output/` 仅为示例；复现：`python3 scripts/selfcheck.py --work work` →
 `RESULT: PASS (45/45 checks)`。
+
+## v2 学术版面与视觉质检增强（面向隐藏科研论文与真实模板）
+
+1. **PDF 页码锚点与内嵌图表自动提取**：`extract_sources.py` 在抽取 PDF 文本时自动保留 `[page:N]` 页码锚点，并自动提取论文 PDF 内嵌图像到 `<work>/extracted_figures/`（过滤掉 <120×120 px 小图标与极端细条，在 `sources.txt` 列出页码与像素尺寸）。遇到纯 PDF 论文时，直接把关键实验图挂到对应结果/方法页的 `visuals[]`，不要做成纯文字 PPT。
+2. **零重叠多栏布局与原生表格**：
+   - 模板若含双内容占位符（如 Two Content / Comparison），`build_deck.py` 自动将要点填左栏、图表或表格填右栏，并清除未使用的空占位符（杜绝 Click to add text 残影）。
+   - 单正文占位符同时包含 `bullets` 和 `visuals`/`table` 时，自动切换左右双栏（45.5% / 51%，超宽图 ar > 2.2 自动上下分栏并同步缩放正文框高度），**绝不把图片叠压在文字上**。
+   - 多图同页自动按并排或 2×2 网格分配独立图注区；定量对比/队列/消融数据优先使用 `table: {headers, rows, caption, source_ref}` 渲染为原生可编辑 PPTX 表格（继承模板主题主色）。
+   - 支持要点粗体导语（**关键词**：精炼证据）、页底关键结论条 `callout`（带主题色竖条）与人类可读出处行 `citation`（如 Source: Fig. 2, Table 1 (p. 4)）。
+3. **E9 / D9 硬门禁（防泄露 + 几何防重叠 + 学术规范）**：
+   - 严禁任何可见页面文字（标题/副标题/要点/图注/表格/callout/页脚）出现 `[b0001]` 内部锚点、`paper.md#`、`self-check`、`TODO`/`TBD` 或缺字方框 □（触发 E9/D9 硬报错）。
+   - `validate_deck.py` 的 **D9 几何碰撞检测**逐页校验所有可见形状/图片/表格的 EMU 包围盒，存在非嵌套重叠（IoM > 12%）直接判 FAIL；同时核查标题不与首条要点逐字复述、不使用纯章节名做标题、单位规范（µm 而非 um）。
+   - 渲染出 PNG 后，若当前环境具备视觉能力，先抽查渲染 PNG 确认无截断/大面积空洞/缺字后再执行 `finalize.py`。

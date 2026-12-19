@@ -77,3 +77,11 @@
 页面标题/正文里的数字必须出现在该页任一 `evidence` 或其 bullet 的 `source` 文本里。
 以下视为引用编号而豁免：紧跟在 `Figure/Fig./Table/Step/Section/Slide/Eq./图/表/第` 之后的
 数字（如 `Figure 2`、`Table 1`）。所以"2.4-fold""58%""n = 24"必须有出处；图号不算数字结论。
+
+## v2 可选版面与学术视觉字段（每页 `slides[]` 元素）
+
+- `layout_mode`（可选，默认 "auto"）："auto" | "two_column" | "stacked" | "single"。auto 在同时存在 bullets 与 visuals/table 时自动左右双栏（超宽图自动上下分栏并同步缩放正文框），确保零重叠。
+- `bullets[].text`：支持 **粗体导语**：简洁要点 写法，渲染为加粗关键词 + 正文；可选 level: 0 | 1 控制次级缩进。
+- `table`（可选）：headers + rows + caption + source_ref，渲染为原生可编辑 PPTX 表格，表内数字同步受 E4/D7 核验。
+- `callout`（可选）：页底高亮结论条（1 句话，≤120 字），带模板主题色竖条，自动位于正文/图表下方、页脚上方。
+- `citation`（可选）：页底人类可读出处行（如 Source: Fig. 2 (p. 4); Table 1 (p. 3)）；禁止出现 [b0001] 等内部锚点 ID。
