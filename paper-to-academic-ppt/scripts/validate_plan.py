@@ -239,6 +239,8 @@ def main() -> int:
                     errors.append(f"E8 slide {sid}: table.source_ref does not resolve: {tbl_spec['source_ref']!r}")
                 else:
                     bullet_src_texts.append(t_ref)
+            for h in tbl_spec.get("headers") or []:
+                tbl_texts.append(str(h))
             for row in tbl_spec.get("rows") or []:
                 tbl_texts.extend(str(c) for c in row)
         slide_text = title + "\n" + "\n".join(bullet_texts) + ("\n" + "\n".join(tbl_texts) if tbl_texts else "")
@@ -309,6 +311,8 @@ def main() -> int:
             visible_chunks.append((f"visual[{vi}].caption", vis.get("caption") or ""))
         if tbl_spec:
             visible_chunks.append(("table.caption", tbl_spec.get("caption") or ""))
+            for hi, htxt in enumerate(tbl_spec.get("headers") or []):
+                visible_chunks.append((f"table.header[{hi}]", str(htxt)))
             for ri, row in enumerate(tbl_spec.get("rows") or []):
                 visible_chunks.append((f"table.row[{ri}]", " ".join(str(c) for c in row)))
         for fld, txt_val in visible_chunks:

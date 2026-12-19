@@ -251,6 +251,8 @@ def _xfrm(el) -> dict | None:
     if xfrm is None:
         xfrm = el.find(A + "xfrm")
     if xfrm is None:
+        xfrm = el.find(P + "xfrm")  # graphicFrame (native tables) stores p:xfrm directly
+    if xfrm is None:
         return None
     off = xfrm.find(A + "off")
     ext = xfrm.find(A + "ext")
@@ -372,6 +374,8 @@ def inspect_pptx(path: str | Path) -> dict:
             _fill_layout_geometry(master_entry)
             masters.append(master_entry)
         # slides
+        layout_ph_geom = {l["part"]: l.get("placeholders", [])
+                          for m in masters for l in m["layouts"]}
         slides = []
         for sid in pres.findall(P + "sldIdLst/" + P + "sldId"):
             rid = sid.get(R + "id")
@@ -397,6 +401,17 @@ def inspect_pptx(path: str | Path) -> dict:
                     cnv = nv.find(P + "cNvPr") if nv is not None else None
                     ph = nv.find(P + "nvPr/" + P + "ph") if nv is not None else None
                     geom = _xfrm(sp) or {}
+                    if ph is not None and not all(geom.get(k) is not None
+                                                  for k in ("x", "y", "w", "h")):
+                        lphs = layout_ph_geom.get(layout_part, [])
+                        match = next((lp for lp in lphs if lp.get("idx") == str(ph.get("idx", ""))
+                                      and lp.get("w")), None)
+                        if match is None:
+                            match = next((lp for lp in lphs if lp.get("type") == ph.get("type", "body")
+                                          and lp.get("w")), None)
+                        if match:
+                            geom = {k: (geom.get(k) if geom.get(k) is not None else match.get(k))
+                                    for k in ("x", "y", "w", "h", "rot")}
                     body = sp.find(P + "txBody")
                     text = ""
                     paras: list[str] = []

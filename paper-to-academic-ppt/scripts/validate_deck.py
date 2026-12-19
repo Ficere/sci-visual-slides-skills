@@ -255,11 +255,21 @@ def main() -> int:
                 if t:
                     texts.append(t)
         tbl_spec = sp.get("table") if isinstance(sp.get("table"), dict) else None
-        if tbl_spec and tbl_spec.get("source_ref"):
-            t = resolve_ref(sources, tbl_spec["source_ref"])
-            if t:
-                texts.append(t)
-        slide_text = title + "\n" + "\n".join(bullets)
+        tbl_texts = []
+        if tbl_spec:
+            if tbl_spec.get("source_ref"):
+                t = resolve_ref(sources, tbl_spec["source_ref"])
+                if t:
+                    texts.append(t)
+            for h in tbl_spec.get("headers") or []:
+                tbl_texts.append(str(h))
+            for row in tbl_spec.get("rows") or []:
+                tbl_texts.extend(str(c) for c in row)
+        for sh in s.get("shapes", []):
+            if sh.get("kind") == "table" and sh.get("text"):
+                tbl_texts.append(sh["text"])
+        slide_text = (title + "\n" + "\n".join(bullets)
+                      + ("\n" + "\n".join(tbl_texts) if tbl_texts else ""))
         for n in slide_numbers(slide_text):
             if not any(number_in_text(n, t) for t in texts):
                 errors.append(f"D7 slide {sid}: number {n!r} not in cited evidence/sources")
